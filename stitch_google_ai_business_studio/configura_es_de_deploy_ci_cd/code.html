@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Configurações de Deploy - AD Sentinel Master</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<!-- Tailwind CSS & Config -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed": "#d2e4ff",
+                        "warning-amber": "#F5A623",
+                        "inverse-on-surface": "#e8f2ff",
+                        "on-tertiary-fixed-variant": "#005307",
+                        "on-surface": "#091d2d",
+                        "background-subtle": "#F6F9FC",
+                        "surface-variant": "#d1e4fb",
+                        "border-light": "#E6EBF1",
+                        "secondary-container": "#645cff",
+                        "on-secondary-container": "#fffbff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#002201",
+                        "error-critical": "#DF1B41",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#49607e",
+                        "surface-container-high": "#d8eaff",
+                        "inverse-primary": "#b0c8eb",
+                        "stripe-blue": "#635BFF",
+                        "on-surface-variant": "#43474d",
+                        "on-error": "#ffffff",
+                        "tertiary": "#001200",
+                        "on-primary-fixed": "#001c37",
+                        "surface-container-highest": "#d1e4fb",
+                        "primary": "#000f22",
+                        "surface": "#f7f9ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#c9dcf2",
+                        "surface-container-low": "#edf4ff",
+                        "primary-container": "#0a2540",
+                        "error": "#ba1a1a",
+                        "slate-dark": "#0A2540",
+                        "on-tertiary-container": "#00a117",
+                        "on-primary-container": "#768dad",
+                        "secondary": "#4a3ee6",
+                        "on-background": "#091d2d",
+                        "outline-variant": "#c4c6ce",
+                        "on-primary-fixed-variant": "#314865",
+                        "on-secondary-fixed": "#0f0069",
+                        "on-error-container": "#93000a",
+                        "success-vibrant": "#00D924",
+                        "surface-container": "#e3efff",
+                        "tertiary-fixed-dim": "#25e531",
+                        "on-secondary": "#ffffff",
+                        "background": "#f7f9ff",
+                        "on-secondary-fixed-variant": "#321ed2",
+                        "outline": "#74777e",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "inverse-surface": "#203243",
+                        "primary-fixed-dim": "#b0c8eb",
+                        "tertiary-container": "#002b02",
+                        "surface-bright": "#f7f9ff",
+                        "secondary-fixed": "#e2dfff",
+                        "tertiary-fixed": "#75ff69"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "margin-desktop": "32px",
+                        "container-max": "1440px",
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "margin-mobile": "16px",
+                        "sidebar-width": "260px"
+                    },
+                    fontFamily: {
+                        "headline-sm": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    fontSize: {
+                        "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+                        "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.03em", fontWeight: "500" }],
+                        "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+                        "label-md": ["13px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "500" }],
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+                        "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+                        "headline-lg-mobile": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+                        "headline-lg": ["30px", { lineHeight: "38px", letterSpacing: "-0.01em", fontWeight: "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background-subtle font-body-md text-on-surface min-h-screen flex">
+<!-- SideNavBar (from JSON) -->
+<aside class="fixed left-0 top-0 h-full w-sidebar-width z-50 border-r border-border-light dark:border-outline-variant bg-surface-container-low dark:bg-primary-container flex flex-col h-full py-6 px-4 gap-4 hidden md:flex">
+<!-- Header -->
+<div class="px-2 mb-6 flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-container-highest flex items-center justify-center overflow-hidden shrink-0">
+<img alt="Tenant Logo" class="w-full h-full object-cover" data-alt="A clean, abstract geometric logo representing a secure tenant or managed service provider. The design features a stylized blue shield composed of intersecting angular lines on a crisp white background. The aesthetic is modern, corporate, and minimalist, utilizing high-key lighting and a precise vector art style, perfectly suited for an enterprise SaaS dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9UuwQMVOsdKadDoHGxZFNHNC4wJjhTAj4cR-yZyVphKaP0y56DP0uYQkvU6BcHZb_Xi7LAR1gI0HZoz3JKOmOdQUKYVsBEEXhxlaoWwiASi_b0fgGeKlAEtGOMNFIxPYLWIu3c_0mWEUUj-_j92b8ecctNCuieik5SVibYBSoPvJ0YtgS6n69O6t1w51pAsihYvfxRMM6YeJw3FURenyJktx-GQiu9-McWDyDvfmWpgkWdEqljVa_Xw"/>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-black text-stripe-blue dark:text-inverse-primary truncate">Sentinel Core</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Global Admin</span>
+</div>
+</div>
+<!-- Main Navigation -->
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-primary-fixed-dim/20 transition-all duration-200 scale-98 active:scale-95 transition-transform font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Enterprise Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-primary-fixed-dim/20 transition-all duration-200 scale-98 active:scale-95 transition-transform font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+                MSP Panel
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-primary-fixed-dim/20 transition-all duration-200 scale-98 active:scale-95 transition-transform font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+                Alert Center
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-primary-fixed-dim/20 transition-all duration-200 scale-98 active:scale-95 transition-transform font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                Audit Logs
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-primary-fixed-dim/20 transition-all duration-200 scale-98 active:scale-95 transition-transform font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+                AI Insights
+            </a>
+</nav>
+<!-- Footer Navigation -->
+<div class="mt-auto flex flex-col gap-1 border-t border-border-light pt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-primary-fixed-dim/20 transition-all duration-200 scale-98 active:scale-95 transition-transform font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="dns">dns</span>
+                System Health
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-surface-container-highest dark:bg-primary-fixed-dim text-primary dark:text-on-primary-fixed font-semibold scale-98 active:scale-95 transition-transform font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Configurações
+            </a>
+<button class="mt-4 w-full py-2 px-4 bg-background-subtle border border-border-light rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors">
+                Switch Tenant
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-sidebar-width flex flex-col min-h-screen">
+<!-- TopNavBar (from JSON) -->
+<header class="bg-surface-container-lowest dark:bg-surface-container-lowest border-b border-border-light dark:border-outline flex justify-between items-center h-16 px-gutter w-full sticky top-0 z-40">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm font-bold text-stripe-blue md:hidden">Sentinel Core</span>
+<span class="font-body-md text-body-md text-on-surface-variant hidden md:block">Deploy & Integração</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-background-subtle rounded-full cursor-pointer active:opacity-80 transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-background-subtle rounded-full cursor-pointer active:opacity-80 transition-all">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="w-8 h-8 ml-2 rounded-full bg-surface-variant overflow-hidden cursor-pointer border border-border-light">
+<img alt="Administrator profile" class="w-full h-full object-cover" data-alt="A professional headshot of an IT administrator, captured with high-key lighting in a modern office setting. The subject has a confident, approachable expression, wearing neat business casual attire. The background is slightly blurred, emphasizing a clean, corporate atmosphere with subtle blue tones that align with a high-end enterprise SaaS platform's aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvaWnUBfy5KaHeSutRiWmz1TXfj0XJvJ-esbswnWaV85dgULWWavfkPRadIq1PkKSc_A-mwSR_CgV_5pyxw9420qLfEpshM8s0rHuiQBjY2RJJN7xiX-vSUoVjrZhel-eLCj5TdIDtBrP3kc9z9b_xYaWwdsPqw_XkchyQ7m_BPeyI41qQduyZi5h55ooNUJhqTNQQBFXeNsgOT34ykJA_XWkU-cH1kAAPHKHhPdTRvnQ3BgFWlQZuKA"/>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-margin-mobile md:p-margin-desktop max-w-[1000px] w-full mx-auto flex flex-col gap-8 pb-12">
+<!-- Page Header -->
+<div class="flex flex-col gap-1">
+<h1 class="font-headline-md text-headline-md text-on-surface">Configurações de Deploy</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Gerencie as conexões de repositório, pipelines de CI/CD e variáveis de ambiente seguras.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- GitHub Connection (Span 1) -->
+<div class="lg:col-span-1 flex flex-col gap-4">
+<div class="bg-surface-container-lowest border border-border-light rounded-xl p-6 flex flex-col h-full">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-lg bg-[#24292e] flex items-center justify-center text-white shrink-0">
+<svg class="w-6 h-6" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Controle de Versão</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Conectado via GitHub</p>
+</div>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-border-light mb-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wide">Status</span>
+<span class="px-2 py-1 bg-success-vibrant/10 text-on-tertiary-container rounded font-label-sm text-label-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-success-vibrant"></span>
+                                Conectado
+                            </span>
+</div>
+<div class="flex flex-col gap-1 mb-auto">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Repositório Atual</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">sentinel-core/frontend-v2</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Branch: <span class="font-label-md text-label-md bg-surface-container px-1.5 py-0.5 rounded">main</span></span>
+</div>
+<button class="mt-6 w-full py-2 px-4 bg-background-subtle border border-border-light text-error-critical font-label-md text-label-md rounded-lg hover:bg-error-container/20 transition-colors">
+                            Desconectar GitHub
+                        </button>
+</div>
+</div>
+<!-- Netlify Deploys (Span 2) -->
+<div class="lg:col-span-2 flex flex-col gap-4">
+<div class="bg-surface-container-lowest border border-border-light rounded-xl p-0 flex flex-col h-full overflow-hidden">
+<div class="p-6 border-b border-border-light flex items-center justify-between bg-surface-bright">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-[#00C7B7] flex items-center justify-center text-white shrink-0">
+<svg class="w-6 h-6" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Histórico de Deploy</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Gerenciado por Netlify CI/CD</p>
+</div>
+</div>
+<button class="py-2 px-4 bg-stripe-blue text-on-primary font-label-md text-label-md rounded-lg hover:bg-stripe-blue/90 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="play_arrow">play_arrow</span>
+                                Forçar Deploy
+                            </button>
+</div>
+<div class="flex-1 overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-background-subtle border-b border-border-light">
+<th class="py-3 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-medium">Status</th>
+<th class="py-3 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-medium">Contexto</th>
+<th class="py-3 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-medium">Commit</th>
+<th class="py-3 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-medium text-right">Tempo</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-light">
+<!-- Row 1: Building -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="py-3 px-6 whitespace-nowrap">
+<span class="px-2 py-1 bg-warning-amber/10 text-on-surface rounded font-label-sm text-label-sm flex items-center gap-1.5 w-fit">
+<span class="material-symbols-outlined text-[14px] animate-spin text-warning-amber" data-icon="sync">sync</span>
+                                                Building
+                                            </span>
+</td>
+<td class="py-3 px-6">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface">Production</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Manual Trigger</span>
+</div>
+</td>
+<td class="py-3 px-6">
+<a class="font-label-md text-label-md text-stripe-blue hover:underline" href="#">a1b2c3d</a>
+</td>
+<td class="py-3 px-6 text-right font-body-sm text-body-sm text-on-surface-variant">
+                                            Agora
+                                        </td>
+</tr>
+<!-- Row 2: Success -->
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="py-3 px-6 whitespace-nowrap">
+<span class="px-2 py-1 bg-success-vibrant/10 text-on-tertiary-container rounded font-label-sm text-label-sm flex items-center gap-1.5 w-fit">
+<span class="material-symbols-outlined text-[14px] text-success-vibrant" data-icon="check_circle">check_circle</span>
+                                                Success
+                                            </span>
+</td>
+<td class="py-3 px-6">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface">Production</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Auto build (main)</span>
+</div>
+</td>
+<td class="py-3 px-6">
+<a class="font-label-md text-label-md text-stripe-blue hover:underline" href="#">f8e7d6c</a>
+</td>
+<td class="py-3 px-6 text-right font-body-sm text-body-sm text-on-surface-variant">
+                                            Há 2 horas
+                                        </td>
+</tr>
+<!-- Row 3: Success -->
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="py-3 px-6 whitespace-nowrap">
+<span class="px-2 py-1 bg-success-vibrant/10 text-on-tertiary-container rounded font-label-sm text-label-sm flex items-center gap-1.5 w-fit">
+<span class="material-symbols-outlined text-[14px] text-success-vibrant" data-icon="check_circle">check_circle</span>
+                                                Success
+                                            </span>
+</td>
+<td class="py-3 px-6">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface">Deploy Preview</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">PR #142</span>
+</div>
+</td>
+<td class="py-3 px-6">
+<a class="font-label-md text-label-md text-stripe-blue hover:underline" href="#">9a8b7c6</a>
+</td>
+<td class="py-3 px-6 text-right font-body-sm text-body-sm text-on-surface-variant">
+                                            Há 1 dia
+                                        </td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Environment Variables (Span 3) -->
+<div class="lg:col-span-3 flex flex-col gap-4">
+<div class="bg-surface-container-lowest border border-border-light rounded-xl overflow-hidden flex flex-col">
+<div class="p-6 border-b border-border-light flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Variáveis de Ambiente (Secrets)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Valores injetados no build e runtime. Valores ocultos por segurança.</p>
+</div>
+<button class="py-2 px-4 bg-background-subtle border border-border-light text-on-surface font-label-md text-label-md rounded-lg hover:bg-surface-container transition-colors flex items-center gap-2 whitespace-nowrap w-fit">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                                Nova Variável
+                            </button>
+</div>
+<div class="p-6 grid grid-cols-1 gap-4">
+<!-- Secret Item -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 border border-border-light rounded-lg bg-surface-bright gap-4">
+<div class="flex flex-col gap-1 w-full sm:max-w-[40%]">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Chave</label>
+<div class="font-label-md text-label-md text-on-surface bg-background-subtle px-3 py-2 rounded border border-border-light truncate">
+                                        AZURE_AD_CLIENT_SECRET
+                                    </div>
+</div>
+<div class="flex flex-col gap-1 w-full sm:flex-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Valor</label>
+<div class="flex items-center gap-2">
+<div class="font-label-md text-label-md text-on-surface-variant bg-background-subtle px-3 py-2 rounded border border-border-light flex-1 tracking-[0.2em]">
+                                            ••••••••••••••••••••••••
+                                        </div>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded transition-colors" title="Editar">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+<button class="p-2 text-error-critical hover:bg-error-container/20 rounded transition-colors" title="Remover">
+<span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Secret Item -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 border border-border-light rounded-lg bg-surface-bright gap-4">
+<div class="flex flex-col gap-1 w-full sm:max-w-[40%]">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Chave</label>
+<div class="font-label-md text-label-md text-on-surface bg-background-subtle px-3 py-2 rounded border border-border-light truncate">
+                                        NEXT_PUBLIC_API_URL
+                                    </div>
+</div>
+<div class="flex flex-col gap-1 w-full sm:flex-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Valor</label>
+<div class="flex items-center gap-2">
+<div class="font-label-md text-label-md text-on-surface bg-background-subtle px-3 py-2 rounded border border-border-light flex-1 truncate">
+                                            https://api.sentinelcore.com/v1
+                                        </div>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded transition-colors" title="Editar">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+<button class="p-2 text-error-critical hover:bg-error-container/20 rounded transition-colors" title="Remover">
+<span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Onboarding - Conexão Azure AD</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#c9dcf2",
+                        "tertiary-container": "#002b02",
+                        "background-subtle": "#F6F9FC",
+                        "on-tertiary-container": "#00a117",
+                        "inverse-surface": "#203243",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#d1e4fb",
+                        "background": "#f7f9ff",
+                        "on-primary-fixed-variant": "#314865",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#005307",
+                        "primary-fixed": "#d2e4ff",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#001200",
+                        "warning-amber": "#F5A623",
+                        "slate-dark": "#0A2540",
+                        "error-critical": "#DF1B41",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#e2dfff",
+                        "outline-variant": "#c4c6ce",
+                        "surface": "#f7f9ff",
+                        "success-vibrant": "#00D924",
+                        "tertiary-fixed": "#75ff69",
+                        "tertiary-fixed-dim": "#25e531",
+                        "surface-container-high": "#d8eaff",
+                        "surface-container-low": "#edf4ff",
+                        "border-light": "#E6EBF1",
+                        "primary": "#000f22",
+                        "secondary-container": "#645cff",
+                        "inverse-on-surface": "#e8f2ff",
+                        "surface-bright": "#f7f9ff",
+                        "primary-fixed-dim": "#b0c8eb",
+                        "secondary": "#4a3ee6",
+                        "on-background": "#091d2d",
+                        "on-secondary-fixed-variant": "#321ed2",
+                        "surface-tint": "#49607e",
+                        "outline": "#74777e",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#43474d",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-highest": "#d1e4fb",
+                        "on-error": "#ffffff",
+                        "on-surface": "#091d2d",
+                        "on-secondary-fixed": "#0f0069",
+                        "on-primary-container": "#768dad",
+                        "on-primary-fixed": "#001c37",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#002201",
+                        "inverse-primary": "#b0c8eb",
+                        "surface-container": "#e3efff",
+                        "primary-container": "#0a2540",
+                        "stripe-blue": "#635BFF"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "sidebar-width": "260px",
+                        "unit": "4px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["JetBrains Mono"],
+                        "headline-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #F6F9FC; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md text-on-surface">
+<!-- Top Navigation for Onboarding (Simplified) -->
+<header class="w-full h-16 sticky top-0 bg-surface border-b border-border-light flex justify-between items-center px-margin-mobile md:px-margin-desktop z-50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-stripe-blue text-3xl" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-headline-sm text-slate-dark">Sentinel Core</span>
+</div>
+<div>
+<button class="text-on-surface-variant hover:text-on-surface font-label-md transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">help</span>
+                Ajuda
+            </button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center p-margin-mobile md:p-margin-desktop">
+<div class="w-full max-w-[800px] bg-white rounded-xl border border-border-light shadow-[0px_12px_24px_rgba(10,37,64,0.1)] overflow-hidden">
+<!-- Progress Stepper -->
+<div class="bg-background-subtle border-b border-border-light p-6 md:px-12 flex justify-between items-center">
+<div class="flex flex-col items-center flex-1 relative">
+<div class="w-8 h-8 rounded-full bg-stripe-blue text-white flex items-center justify-center font-bold font-label-md mb-2 z-10">1</div>
+<span class="font-label-sm text-stripe-blue uppercase text-center">Conectar</span>
+</div>
+<div class="flex-1 h-[2px] bg-border-light relative -top-3"></div>
+<div class="flex flex-col items-center flex-1 relative">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-bold font-label-md mb-2 z-10 border border-border-light">2</div>
+<span class="font-label-sm text-on-surface-variant uppercase text-center">Configurar</span>
+</div>
+<div class="flex-1 h-[2px] bg-border-light relative -top-3"></div>
+<div class="flex flex-col items-center flex-1 relative">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-bold font-label-md mb-2 z-10 border border-border-light">3</div>
+<span class="font-label-sm text-on-surface-variant uppercase text-center">Revisar</span>
+</div>
+</div>
+<!-- Content Area -->
+<div class="p-6 md:p-12">
+<div class="text-center mb-10">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-slate-dark mb-4">Conectar ao Azure AD</h1>
+<p class="font-body-md text-on-surface-variant max-w-lg mx-auto">
+                        Para iniciar o monitoramento e auditoria, precisamos estabelecer uma conexão segura com o seu ambiente Microsoft 365.
+                    </p>
+</div>
+<div class="grid md:grid-cols-2 gap-8 items-start">
+<!-- Action Column -->
+<div class="flex flex-col gap-6">
+<button class="w-full bg-stripe-blue hover:bg-[#5249E6] text-white font-label-md rounded-lg py-4 px-6 flex items-center justify-center gap-3 transition-colors shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">cloud</span>
+                            Conectar Tenant M365
+                        </button>
+<div class="bg-surface-container-low border border-border-light rounded-lg p-4 flex gap-4 items-start">
+<span class="material-symbols-outlined text-stripe-blue mt-1">shield_locked</span>
+<div>
+<h3 class="font-label-md text-slate-dark mb-1">Ambiente Seguro</h3>
+<p class="font-body-sm text-on-surface-variant text-sm">
+                                    Utilizamos autenticação OAuth 2.0. O Sentinel Core opera em modo de leitura rigorosa e não modifica suas configurações do Active Directory.
+                                </p>
+</div>
+</div>
+</div>
+<!-- Permissions Checklist Column -->
+<div class="bg-background-subtle rounded-lg border border-border-light p-6">
+<h3 class="font-headline-sm text-slate-dark mb-4 text-base">Permissões Necessárias</h3>
+<ul class="flex flex-col gap-3">
+<li class="flex items-center gap-3 font-body-sm text-on-surface">
+<span class="material-symbols-outlined text-success-vibrant text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                Ler dados do diretório (Read Directory)
+                            </li>
+<li class="flex items-center gap-3 font-body-sm text-on-surface">
+<span class="material-symbols-outlined text-success-vibrant text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                Acessar logs de auditoria
+                            </li>
+<li class="flex items-center gap-3 font-body-sm text-on-surface">
+<span class="material-symbols-outlined text-success-vibrant text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                Ler perfis de usuários
+                            </li>
+<li class="flex items-center gap-3 font-body-sm text-on-surface">
+<span class="material-symbols-outlined text-success-vibrant text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                Visualizar relatórios de segurança
+                            </li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="bg-background-subtle border-t border-border-light p-4 md:px-12 flex justify-between items-center">
+<button class="font-label-md text-on-surface-variant hover:text-slate-dark py-2 px-4 border border-transparent hover:border-border-light rounded-md transition-all">
+                    Cancelar
+                </button>
+<button class="font-label-md text-slate-dark hover:text-stripe-blue py-2 px-4 flex items-center gap-2 opacity-50 cursor-not-allowed" disabled="">
+                    Próximo Passo
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+</body></html>

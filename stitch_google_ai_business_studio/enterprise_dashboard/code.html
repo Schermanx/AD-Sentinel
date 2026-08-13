@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Enterprise Dashboard - Sentinel Core</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#314865",
+                        "primary": "#000f22",
+                        "on-primary-container": "#768dad",
+                        "surface-container-highest": "#d1e4fb",
+                        "secondary-fixed": "#e2dfff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#002201",
+                        "on-background": "#091d2d",
+                        "on-surface-variant": "#43474d",
+                        "background": "#f7f9ff",
+                        "surface-container": "#e3efff",
+                        "surface-container-high": "#d8eaff",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "inverse-primary": "#b0c8eb",
+                        "surface-tint": "#49607e",
+                        "on-tertiary-container": "#00a117",
+                        "error-critical": "#DF1B41",
+                        "primary-container": "#0a2540",
+                        "tertiary-fixed-dim": "#25e531",
+                        "border-light": "#E6EBF1",
+                        "on-error": "#ffffff",
+                        "on-surface": "#091d2d",
+                        "on-primary-fixed": "#001c37",
+                        "inverse-on-surface": "#e8f2ff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#fffbff",
+                        "stripe-blue": "#635BFF",
+                        "surface-variant": "#d1e4fb",
+                        "secondary-container": "#645cff",
+                        "outline-variant": "#c4c6ce",
+                        "surface-bright": "#f7f9ff",
+                        "warning-amber": "#F5A623",
+                        "on-secondary-fixed": "#0f0069",
+                        "outline": "#74777e",
+                        "tertiary": "#001200",
+                        "surface-dim": "#c9dcf2",
+                        "primary-fixed-dim": "#b0c8eb",
+                        "slate-dark": "#0A2540",
+                        "success-vibrant": "#00D924",
+                        "secondary": "#4a3ee6",
+                        "on-tertiary-fixed-variant": "#005307",
+                        "tertiary-fixed": "#75ff69",
+                        "tertiary-container": "#002b02",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#edf4ff",
+                        "inverse-surface": "#203243",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#321ed2",
+                        "error": "#ba1a1a",
+                        "background-subtle": "#F6F9FC",
+                        "surface": "#f7f9ff",
+                        "primary-fixed": "#d2e4ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar-width": "260px",
+                        "container-max": "1440px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-md": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #F6F9FC; }
+    </style>
+</head>
+<body class="font-body-md text-body-md text-on-surface antialiased bg-background">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-sidebar-width z-50 border-r border-border-light bg-surface-container-low text-on-surface font-label-md text-label-md flex flex-col py-6 px-4 gap-4 hidden md:flex">
+<div class="flex items-center gap-3 px-2 pb-6 border-b border-border-light">
+<img alt="AD Sentinel Master Logo" class="h-8 w-8 rounded-md object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIcl5VTOU2hI0YvtqUeuF8JGkqzXL7fD7IgRwNBuMwHjwQ0FMrUi5DLW8qozQZ0aWWtbArtG4J7vqpGNnvrqh5YWCr-_eAyZvodizCauIY570H3Doz8VK7YA5rYLhmc_7mPFBY66anpXlvdhpZQEnYe3MvlesOQVnidm030pkA06DUMVkWXUjp-PWo2UlADPLxuFOu-QusV2LLiIWR2P0m60qZOLLWdYwUdWOUhzV2x_ll5NG99Po2cA"/>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-black text-stripe-blue">Sentinel Core</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-wide">AD Sentinel Master</span>
+</div>
+</div>
+<div class="flex flex-col gap-1 flex-grow">
+<!-- Active Nav -->
+<a class="bg-surface-container-highest text-primary font-semibold rounded-lg flex items-center gap-3 px-3 py-2 scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                Enterprise Dashboard
+            </a>
+<!-- Inactive Navs -->
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all duration-200 flex items-center gap-3 px-3 py-2 rounded-lg scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">hub</span>
+                MSP Panel
+            </a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all duration-200 flex items-center gap-3 px-3 py-2 rounded-lg scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">warning</span>
+                Alert Center
+            </a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all duration-200 flex items-center gap-3 px-3 py-2 rounded-lg scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                Audit Logs
+            </a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all duration-200 flex items-center gap-3 px-3 py-2 rounded-lg scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">psychology</span>
+                AI Insights
+            </a>
+</div>
+<div class="mt-auto border-t border-border-light pt-4 flex flex-col gap-1">
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all duration-200 flex items-center gap-3 px-3 py-2 rounded-lg scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">dns</span>
+                System Health
+            </a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all duration-200 flex items-center gap-3 px-3 py-2 rounded-lg scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+                Documentation
+            </a>
+</div>
+<!-- Multi-tenant Switcher -->
+<div class="mt-4 p-3 rounded-lg border border-border-light bg-surface-container-lowest flex items-center justify-between cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-[10px]">GA</div>
+<div class="flex flex-col">
+<span class="font-semibold text-[12px] text-on-surface">Global Admin</span>
+<span class="text-[10px] text-on-surface-variant">Sentinel Core Managed</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">unfold_more</span>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] z-40 bg-surface-container-lowest border-b border-border-light flex justify-between items-center h-16 px-gutter transition-all hidden md:flex">
+<div class="font-headline-sm text-headline-sm font-bold text-stripe-blue">Sentinel Core</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-background-subtle border border-border-light rounded-md text-body-sm focus:outline-none focus:border-stripe-blue focus:ring-1 focus:ring-stripe-blue transition-all w-64" placeholder="Buscar tenants ou alertas..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full text-on-surface-variant hover:bg-background-subtle transition-colors cursor-pointer active:opacity-80 transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 rounded-full text-on-surface-variant hover:bg-background-subtle transition-colors cursor-pointer active:opacity-80 transition-all">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="p-2 rounded-full text-on-surface-variant hover:bg-background-subtle transition-colors cursor-pointer active:opacity-80 transition-all">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="Administrator profile" class="w-8 h-8 rounded-full border border-border-light ml-2 object-cover" data-alt="A close up, professional headshot of an IT administrator, modern office background, soft natural lighting, corporate aesthetic, clean and crisp resolution, professional attire." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaqrYBgafd5zcg4qI8x9KBhJtTM3bCaeIAyPO_RvvC5XVxo90gca8fzZ7qSKl6MLgqACYZ0SYVznUvyW6ApiXw5yXWnZ3b7xzrlYAp-hg3NdY04K_gR70FcBrRfoGr1rObuGf5MQiaXFE9JbBnT_JkcUFURdOtIUtFSpEpZOzBrthfaMBE2rigDsaV_qtu3CScjWJ7teQMZpXHpa5Fp09IKMEeuIQA4trJ_CzQ__YaQgjEg5NbkUO-EQ"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="md:ml-sidebar-width pt-16 min-h-screen p-margin-mobile md:p-margin-desktop w-full max-w-container-max mx-auto flex flex-col gap-6">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">Enterprise Dashboard</h1>
+<p class="text-on-surface-variant mt-1">Visão geral do ambiente Active Directory e M365.</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-[12px] font-semibold text-primary flex items-center gap-1 border border-border-light">
+<span class="w-2 h-2 rounded-full bg-success-vibrant"></span>
+                    Syncing
+                </span>
+<button class="bg-stripe-blue text-white px-4 py-2 rounded-lg text-body-sm font-semibold hover:bg-[#5249e6] transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                    Gerar Relatório
+                </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Widget: AD Health Summary -->
+<div class="md:col-span-8 bg-surface-container-lowest border border-border-light rounded-xl p-6 flex flex-col shadow-[0px_4px_12px_rgba(0,0,0,0.02)]">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-sm text-headline-sm text-primary">Saúde do Active Directory</h2>
+<button class="text-stripe-blue text-body-sm font-semibold hover:underline">Ver Detalhes</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-grow">
+<div class="p-4 bg-background-subtle rounded-lg border border-border-light flex flex-col justify-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Tenants Ativos</span>
+<span class="font-display-lg text-display-lg text-primary">142</span>
+<span class="text-[12px] text-success-vibrant flex items-center mt-1"><span class="material-symbols-outlined text-[14px]">arrow_upward</span> +3 este mês</span>
+</div>
+<div class="p-4 bg-background-subtle rounded-lg border border-border-light flex flex-col justify-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Anomalias Detectadas</span>
+<span class="font-display-lg text-display-lg text-warning-amber">7</span>
+<span class="text-[12px] text-on-surface-variant mt-1">Últimas 24h</span>
+</div>
+<div class="p-4 bg-background-subtle rounded-lg border border-border-light flex flex-col justify-center relative overflow-hidden">
+<div class="absolute inset-0 bg-primary-container opacity-5"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1 relative z-10">Score de Segurança</span>
+<span class="font-display-lg text-display-lg text-success-vibrant relative z-10">92%</span>
+<div class="w-full bg-border-light h-1.5 rounded-full mt-2 relative z-10">
+<div class="bg-success-vibrant h-1.5 rounded-full" style="width: 92%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Widget: AI Recommendations -->
+<div class="md:col-span-4 bg-surface-container-lowest border border-border-light rounded-xl p-6 flex flex-col shadow-[0px_4px_12px_rgba(0,0,0,0.02)] relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-[100px]" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div class="flex items-center gap-2 mb-4 relative z-10">
+<span class="material-symbols-outlined text-stripe-blue">auto_awesome</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Gemini AI Insights</h2>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-4 relative z-10">Baseado na análise contínua dos logs de auditoria, detectamos oportunidades críticas de otimização.</p>
+<div class="bg-surface-container-high rounded-lg p-3 border-l-4 border-stripe-blue mb-4 relative z-10">
+<p class="font-label-md text-label-md text-primary-container">"Recomendo revogar permissões de Admin Global de 3 usuários inativos há mais de 90 dias."</p>
+</div>
+<button class="mt-auto bg-white border border-border-light text-on-surface-variant px-4 py-2 rounded-lg text-body-sm font-semibold hover:bg-background-subtle transition-colors w-full relative z-10">
+                    Aplicar Recomendação
+                </button>
+</div>
+<!-- Widget: License Cost Saving Engine -->
+<div class="md:col-span-6 bg-surface-container-lowest border border-border-light rounded-xl p-6 flex flex-col shadow-[0px_4px_12px_rgba(0,0,0,0.02)]">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-success-vibrant">savings</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Economia M365</h2>
+</div>
+<button class="text-stripe-blue text-body-sm font-semibold hover:underline">Ver Relatório</button>
+</div>
+<div class="flex flex-col justify-center flex-grow">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Total Economizado (YTD)</span>
+<span class="font-display-lg text-display-lg text-primary tracking-tight">R$ 42.850<span class="text-[20px] text-on-surface-variant">,00</span></span>
+<div class="mt-6 flex gap-4">
+<div class="flex-1 bg-surface rounded-lg p-3 border border-border-light">
+<div class="text-[10px] text-on-surface-variant uppercase font-semibold mb-1">Licenças Ociosas</div>
+<div class="text-[16px] font-bold text-primary">124 licenças</div>
+<div class="text-[12px] text-stripe-blue">E3, E5, Business Premium</div>
+</div>
+<div class="flex-1 bg-surface rounded-lg p-3 border border-border-light">
+<div class="text-[10px] text-on-surface-variant uppercase font-semibold mb-1">Contas Desligadas</div>
+<div class="text-[16px] font-bold text-primary">38 contas</div>
+<div class="text-[12px] text-stripe-blue">Retenção ativa necessária</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Widget: Recent Alerts Table -->
+<div class="md:col-span-6 bg-surface-container-lowest border border-border-light rounded-xl flex flex-col shadow-[0px_4px_12px_rgba(0,0,0,0.02)] overflow-hidden">
+<div class="p-6 border-b border-border-light flex justify-between items-center">
+<h2 class="font-headline-sm text-headline-sm text-primary">Alertas de Segurança</h2>
+<span class="bg-error-container text-on-error-container px-2 py-0.5 rounded text-[10px] font-bold">2 CRÍTICOS</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-background-subtle border-b border-border-light">
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Severidade</th>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Descrição</th>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Tempo</th>
+</tr>
+</thead>
+<tbody class="text-body-sm">
+<tr class="border-b border-border-light hover:bg-[#F9FAFB] transition-colors group cursor-pointer relative">
+<td class="py-3 px-4 relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error-critical group-hover:w-1.5 transition-all"></div>
+<span class="font-label-sm text-label-sm bg-error-container text-on-error-container px-2 py-1 rounded">Alto</span>
+</td>
+<td class="py-3 px-4 font-medium text-primary">Acesso suspeito de IP anônimo (Tenant: Alpha)</td>
+<td class="py-3 px-4 text-on-surface-variant text-[12px]">10 min atrás</td>
+</tr>
+<tr class="border-b border-border-light hover:bg-[#F9FAFB] transition-colors group cursor-pointer relative">
+<td class="py-3 px-4 relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error-critical group-hover:w-1.5 transition-all"></div>
+<span class="font-label-sm text-label-sm bg-error-container text-on-error-container px-2 py-1 rounded">Alto</span>
+</td>
+<td class="py-3 px-4 font-medium text-primary">Criação de regra de forwarding (Tenant: Beta)</td>
+<td class="py-3 px-4 text-on-surface-variant text-[12px]">45 min atrás</td>
+</tr>
+<tr class="border-b border-border-light hover:bg-[#F9FAFB] transition-colors group cursor-pointer relative">
+<td class="py-3 px-4 relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-warning-amber group-hover:w-1.5 transition-all"></div>
+<span class="font-label-sm text-label-sm bg-[#FFF3CD] text-[#856404] px-2 py-1 rounded">Médio</span>
+</td>
+<td class="py-3 px-4 font-medium text-primary">Múltiplas falhas de login (Admin)</td>
+<td class="py-3 px-4 text-on-surface-variant text-[12px]">2 hrs atrás</td>
+</tr>
+<tr class="hover:bg-[#F9FAFB] transition-colors group cursor-pointer relative">
+<td class="py-3 px-4 relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-warning-amber group-hover:w-1.5 transition-all"></div>
+<span class="font-label-sm text-label-sm bg-[#FFF3CD] text-[#856404] px-2 py-1 rounded">Médio</span>
+</td>
+<td class="py-3 px-4 font-medium text-primary">Alteração de política de senha</td>
+<td class="py-3 px-4 text-on-surface-variant text-[12px]">5 hrs atrás</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</body></html>

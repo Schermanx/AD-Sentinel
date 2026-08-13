@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Onboarding - Regras de Alerta | AD Sentinel Master</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#c9dcf2",
+                      "tertiary-container": "#002b02",
+                      "background-subtle": "#F6F9FC",
+                      "on-tertiary-container": "#00a117",
+                      "inverse-surface": "#203243",
+                      "secondary-fixed-dim": "#c3c0ff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-variant": "#d1e4fb",
+                      "background": "#f7f9ff",
+                      "on-primary-fixed-variant": "#314865",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed-variant": "#005307",
+                      "primary-fixed": "#d2e4ff",
+                      "error-container": "#ffdad6",
+                      "tertiary": "#001200",
+                      "warning-amber": "#F5A623",
+                      "slate-dark": "#0A2540",
+                      "error-critical": "#DF1B41",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed": "#e2dfff",
+                      "outline-variant": "#c4c6ce",
+                      "surface": "#f7f9ff",
+                      "success-vibrant": "#00D924",
+                      "tertiary-fixed": "#75ff69",
+                      "tertiary-fixed-dim": "#25e531",
+                      "surface-container-high": "#d8eaff",
+                      "surface-container-low": "#edf4ff",
+                      "border-light": "#E6EBF1",
+                      "primary": "#000f22",
+                      "secondary-container": "#645cff",
+                      "inverse-on-surface": "#e8f2ff",
+                      "surface-bright": "#f7f9ff",
+                      "primary-fixed-dim": "#b0c8eb",
+                      "secondary": "#4a3ee6",
+                      "on-background": "#091d2d",
+                      "on-secondary-fixed-variant": "#321ed2",
+                      "surface-tint": "#49607e",
+                      "outline": "#74777e",
+                      "on-secondary": "#ffffff",
+                      "on-surface-variant": "#43474d",
+                      "on-secondary-container": "#fffbff",
+                      "surface-container-highest": "#d1e4fb",
+                      "on-error": "#ffffff",
+                      "on-surface": "#091d2d",
+                      "on-secondary-fixed": "#0f0069",
+                      "on-primary-container": "#768dad",
+                      "on-primary-fixed": "#001c37",
+                      "on-primary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "on-tertiary-fixed": "#002201",
+                      "inverse-primary": "#b0c8eb",
+                      "surface-container": "#e3efff",
+                      "primary-container": "#0a2540",
+                      "stripe-blue": "#635BFF"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1440px",
+                      "sidebar-width": "260px",
+                      "unit": "4px",
+                      "margin-desktop": "32px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "label-md": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-md": [
+                              "13px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "30px",
+                              {
+                                      "lineHeight": "38px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "11px",
+                              {
+                                      "lineHeight": "14px",
+                                      "letterSpacing": "0.03em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom Checkbox Style */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #635BFF;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #635BFF;
+        }
+        .toggle-checkbox:checked + .toggle-label:after {
+            transform: translateX(100%);
+            border-color: white;
+        }
+    </style>
+</head>
+<body class="bg-background-subtle min-h-screen text-on-surface font-body-md antialiased flex flex-col items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+<main class="w-full max-w-3xl bg-surface-container-lowest rounded-xl border border-border-light shadow-sm overflow-hidden flex flex-col">
+<!-- Header -->
+<header class="p-gutter border-b border-border-light bg-surface flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<span aria-hidden="true" class="material-symbols-outlined text-stripe-blue text-3xl icon-fill">admin_panel_settings</span>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-slate-dark">Onboarding - Regras de Alerta</h1>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Passo 2 de 3: Configure as regras de detecção de segurança padrão para o seu ambiente e defina onde deseja receber as notificações.</p>
+<!-- Progress Bar -->
+<div class="w-full bg-border-light h-2 rounded-full mt-4 overflow-hidden">
+<div class="bg-stripe-blue h-full w-2/3 rounded-full transition-all duration-500 ease-in-out"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant mt-1 uppercase tracking-wider">
+<span>Conexão Tenant</span>
+<span class="font-bold text-stripe-blue">Regras de Alerta</span>
+<span>Revisão Final</span>
+</div>
+</header>
+<!-- Content Area -->
+<div class="p-gutter flex flex-col gap-8">
+<!-- Section: Alert Templates -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center gap-2 mb-2 border-b border-border-light pb-2">
+<span class="material-symbols-outlined text-warning-amber">warning</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Templates de Auditoria de Segurança</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-2">Ative ou desative as regras de detecção pré-configuradas. Recomendamos manter as opções críticas ativadas.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Alert Card 1 -->
+<div class="bg-surface border border-border-light rounded-lg p-4 relative overflow-hidden transition-all duration-200 hover:border-primary-fixed-dim flex flex-col gap-3">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error-critical"></div>
+<div class="flex justify-between items-start ml-2">
+<div>
+<h3 class="font-headline-sm text-body-lg font-semibold text-slate-dark">Brute Force Detection</h3>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-error-container text-on-error-container uppercase tracking-wider font-label-sm mt-1">Crítico</span>
+</div>
+<!-- Toggle Switch -->
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 border-surface-container-high appearance-none cursor-pointer z-10 transition-transform duration-200 ease-in-out" id="toggle1" name="toggle1" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-container-high cursor-pointer transition-colors duration-200 ease-in-out" for="toggle1"></label>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant ml-2 mt-auto">Detecta múltiplas tentativas de login falhas seguidas por um sucesso, ou ataques de password spray no Entra ID.</p>
+</div>
+<!-- Alert Card 2 -->
+<div class="bg-surface border border-border-light rounded-lg p-4 relative overflow-hidden transition-all duration-200 hover:border-primary-fixed-dim flex flex-col gap-3">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error-critical"></div>
+<div class="flex justify-between items-start ml-2">
+<div>
+<h3 class="font-headline-sm text-body-lg font-semibold text-slate-dark">Conditional Access Bypass</h3>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-error-container text-on-error-container uppercase tracking-wider font-label-sm mt-1">Crítico</span>
+</div>
+<!-- Toggle Switch -->
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 border-surface-container-high appearance-none cursor-pointer z-10 transition-transform duration-200 ease-in-out" id="toggle2" name="toggle2" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-container-high cursor-pointer transition-colors duration-200 ease-in-out" for="toggle2"></label>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant ml-2 mt-auto">Alerta quando políticas de Acesso Condicional são alteradas, desativadas ou ignoradas por contas privilegiadas.</p>
+</div>
+<!-- Alert Card 3 -->
+<div class="bg-surface border border-border-light rounded-lg p-4 relative overflow-hidden transition-all duration-200 hover:border-primary-fixed-dim flex flex-col gap-3">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-warning-amber"></div>
+<div class="flex justify-between items-start ml-2">
+<div>
+<h3 class="font-headline-sm text-body-lg font-semibold text-slate-dark">Mass Password Resets</h3>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-surface-container-highest text-on-surface-variant uppercase tracking-wider font-label-sm mt-1">Aviso</span>
+</div>
+<!-- Toggle Switch -->
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 border-surface-container-high appearance-none cursor-pointer z-10 transition-transform duration-200 ease-in-out" id="toggle3" name="toggle3" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-container-high cursor-pointer transition-colors duration-200 ease-in-out" for="toggle3"></label>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant ml-2 mt-auto">Identifica administradores redefinindo senhas em massa, um indicador comum de comprometimento de conta administrativa.</p>
+</div>
+<!-- Alert Card 4 -->
+<div class="bg-surface border border-border-light rounded-lg p-4 relative overflow-hidden transition-all duration-200 hover:border-primary-fixed-dim flex flex-col gap-3">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-warning-amber"></div>
+<div class="flex justify-between items-start ml-2">
+<div>
+<h3 class="font-headline-sm text-body-lg font-semibold text-slate-dark">New Global Admin</h3>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-surface-container-highest text-on-surface-variant uppercase tracking-wider font-label-sm mt-1">Aviso</span>
+</div>
+<!-- Toggle Switch -->
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 border-surface-container-high appearance-none cursor-pointer z-10 transition-transform duration-200 ease-in-out" id="toggle4" name="toggle4" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-container-high cursor-pointer transition-colors duration-200 ease-in-out" for="toggle4"></label>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant ml-2 mt-auto">Notifica imediatamente quando um novo usuário é adicionado à role de Global Administrator ou outras roles altamente privilegiadas.</p>
+</div>
+</div>
+</section>
+<!-- Section: Notification Destinations -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center gap-2 mb-2 border-b border-border-light pb-2 mt-4">
+<span class="material-symbols-outlined text-stripe-blue">campaign</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Canais de Notificação</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Configure onde sua equipe de NOC/SOC receberá os alertas gerados pelas regras acima.</p>
+<div class="flex flex-col gap-4">
+<!-- Email Setup -->
+<div class="border border-border-light rounded-lg p-4 bg-surface focus-within:border-stripe-blue focus-within:ring-1 focus-within:ring-stripe-blue transition-all">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-on-surface-variant">mail</span>
+<h3 class="font-body-md text-body-md font-semibold text-slate-dark">E-mail da Equipe de Segurança</h3>
+</div>
+<div class="flex flex-col sm:flex-row gap-3">
+<input class="flex-1 rounded-md border-border-light shadow-sm focus:border-stripe-blue focus:ring-stripe-blue font-body-sm text-body-sm text-on-surface" id="alert-email" placeholder="soc@suaempresa.com.br" type="email"/>
+<button class="inline-flex items-center justify-center px-4 py-2 border border-border-light rounded-md shadow-sm text-body-sm font-medium text-on-surface-variant bg-white hover:bg-background-subtle focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-stripe-blue transition-colors" type="button">
+<span class="material-symbols-outlined text-sm mr-2">add</span> Adicionar
+                            </button>
+</div>
+<div class="mt-3 flex flex-wrap gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-md font-medium bg-surface-container-high text-on-surface-variant border border-border-light">
+                                admin@contoso.com
+                                <button class="ml-1.5 inline-flex items-center justify-center h-4 w-4 rounded-full text-on-surface-variant hover:bg-surface-variant hover:text-error focus:outline-none" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</span>
+</div>
+</div>
+<!-- Teams Webhook Setup -->
+<div class="border border-border-light rounded-lg p-4 bg-surface focus-within:border-stripe-blue focus-within:ring-1 focus-within:ring-stripe-blue transition-all">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-[#6264A7]">forum</span>
+<h3 class="font-body-md text-body-md font-semibold text-slate-dark">Microsoft Teams (Webhook)</h3>
+</div>
+<div class="flex flex-col gap-2">
+<label class="sr-only" for="teams-webhook">URL do Webhook do Teams</label>
+<input class="w-full rounded-md border-border-light shadow-sm focus:border-stripe-blue focus:ring-stripe-blue font-body-sm text-body-sm text-on-surface" id="teams-webhook" placeholder="https://seu-tenant.webhook.office.com/..." type="url"/>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Cole a URL do Incoming Webhook configurado no canal desejado do Teams.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer Actions -->
+<footer class="p-gutter border-t border-border-light bg-background-subtle flex justify-between items-center mt-auto">
+<button class="inline-flex items-center px-4 py-2 border border-border-light rounded-md shadow-sm text-body-sm font-medium text-slate-dark bg-white hover:bg-surface focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-stripe-blue transition-colors" type="button">
+                Voltar
+            </button>
+<button class="inline-flex items-center px-6 py-2 border border-transparent rounded-md shadow-sm text-body-sm font-medium text-white bg-stripe-blue hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-stripe-blue transition-colors" type="button">
+                Próximo Passo
+                <span class="material-symbols-outlined ml-2 text-sm">arrow_forward</span>
+</button>
+</footer>
+</main>
+</body></html>

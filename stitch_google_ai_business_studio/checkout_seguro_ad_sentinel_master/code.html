@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Checkout - Sentinel Core</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#e3efff",
+                        "warning-amber": "#F5A623",
+                        "surface": "#f7f9ff",
+                        "on-background": "#091d2d",
+                        "background": "#f7f9ff",
+                        "tertiary-fixed": "#75ff69",
+                        "surface-dim": "#c9dcf2",
+                        "secondary": "#4a3ee6",
+                        "on-primary-fixed-variant": "#314865",
+                        "surface-bright": "#f7f9ff",
+                        "on-surface": "#091d2d",
+                        "tertiary": "#001200",
+                        "primary": "#000f22",
+                        "on-surface-variant": "#43474d",
+                        "stripe-blue": "#635BFF",
+                        "tertiary-fixed-dim": "#25e531",
+                        "success-vibrant": "#00D924",
+                        "outline": "#74777e",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#e2dfff",
+                        "surface-container-low": "#edf4ff",
+                        "inverse-primary": "#b0c8eb",
+                        "on-primary-fixed": "#001c37",
+                        "tertiary-container": "#002b02",
+                        "on-secondary-fixed": "#0f0069",
+                        "border-light": "#E6EBF1",
+                        "secondary-container": "#645cff",
+                        "on-tertiary-container": "#00a117",
+                        "on-secondary-container": "#fffbff",
+                        "surface-variant": "#d1e4fb",
+                        "on-tertiary-fixed": "#002201",
+                        "on-tertiary-fixed-variant": "#005307",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#d2e4ff",
+                        "surface-tint": "#49607e",
+                        "outline-variant": "#c4c6ce",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#321ed2",
+                        "slate-dark": "#0A2540",
+                        "primary-container": "#0a2540",
+                        "surface-container-highest": "#d1e4fb",
+                        "inverse-surface": "#203243",
+                        "background-subtle": "#F6F9FC",
+                        "primary-fixed-dim": "#b0c8eb",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#768dad",
+                        "error-critical": "#DF1B41",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "inverse-on-surface": "#e8f2ff",
+                        "surface-container-high": "#d8eaff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px",
+                        "sidebar-width": "260px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                },
+            }
+        }
+    </script>
+</head>
+<body class="bg-background-subtle text-on-surface font-body-md antialiased h-screen flex flex-col items-center justify-center">
+<!-- Checkout Container -->
+<div class="max-w-[1000px] w-full mx-auto p-margin-mobile md:p-margin-desktop grid grid-cols-1 md:grid-cols-12 gap-gutter items-start">
+<!-- Left: Order Summary -->
+<div class="md:col-span-5 flex flex-col gap-6">
+<div>
+<a class="inline-flex items-center gap-2 mb-6 text-on-surface hover:text-stripe-blue transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">arrow_back</span>
+<span class="font-label-md text-label-md">Voltar</span>
+</a>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-2">Finalizar Compra</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Complete a assinatura do Sentinel Core.</p>
+</div>
+<div class="bg-surface-container-lowest border border-border-light rounded-xl p-6">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Plano Enterprise</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Monitoramento Avançado de AD</p>
+</div>
+<span class="material-symbols-outlined text-stripe-blue" style="font-size: 32px; font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div class="flex bg-surface-container-low rounded-lg p-1 mb-6">
+<button class="flex-1 text-center py-1.5 font-label-md text-label-md rounded-md bg-surface-container-lowest border border-border-light shadow-sm text-primary">Mensal</button>
+<button class="flex-1 text-center py-1.5 font-label-md text-label-md rounded-md text-on-surface-variant hover:text-primary transition-colors">Anual <span class="text-success-vibrant">-20%</span></button>
+</div>
+<div class="space-y-4 mb-6">
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Licenças Base (Até 500 usuários)</span>
+<span class="font-label-md text-label-md text-primary">$499.00</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Agente Cloud Adicional</span>
+<span class="font-label-md text-label-md text-primary">$50.00</span>
+</div>
+<div class="h-px bg-border-light w-full my-2"></div>
+<div class="flex justify-between items-end">
+<span class="font-headline-sm text-headline-sm text-primary">Total</span>
+<div class="text-right">
+<div class="font-headline-lg text-headline-lg text-primary">$549.00 <span class="font-body-sm text-body-sm text-on-surface-variant">/mês</span></div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">≈ R$ 2.745,00 | € 510,00</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-4 flex items-start gap-3 border border-border-light">
+<span class="material-symbols-outlined text-stripe-blue mt-0.5" style="font-size: 20px;">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Você será cobrado automaticamente todo mês. Cancele a qualquer momento nas configurações da conta.</p>
+</div>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant justify-center md:justify-start">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-success-vibrant" style="font-size: 16px;">lock</span>
+<span class="font-label-sm text-label-sm">Criptografia SSL de 256 bits</span>
+</div>
+<div class="w-1 h-1 rounded-full bg-border-light"></div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-success-vibrant" style="font-size: 16px;">verified</span>
+<span class="font-label-sm text-label-sm">Pagamento Seguro</span>
+</div>
+</div>
+</div>
+<!-- Right: Payment Form -->
+<div class="md:col-span-7 bg-surface-container-lowest border border-border-light rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] overflow-hidden">
+<div class="p-6 md:p-8">
+<h2 class="font-headline-md text-headline-md text-primary mb-6">Informações de Pagamento</h2>
+<form class="space-y-6">
+<!-- Contact Info -->
+<div class="space-y-4">
+<h3 class="font-label-md text-label-md text-primary uppercase tracking-wider border-b border-border-light pb-2">Contato</h3>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5">E-mail Corporativo</label>
+<input class="w-full bg-surface-container-lowest border border-border-light rounded-lg px-3 py-2.5 font-body-md text-body-md text-primary focus:outline-none focus:border-stripe-blue focus:ring-1 focus:ring-stripe-blue transition-colors" placeholder="admin@suaempresa.com" type="email"/>
+</div>
+</div>
+<!-- Payment Details -->
+<div class="space-y-4">
+<h3 class="font-label-md text-label-md text-primary uppercase tracking-wider border-b border-border-light pb-2 mt-6">Dados do Cartão</h3>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5">Número do Cartão</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-border-light rounded-lg pl-10 pr-3 py-2.5 font-body-md text-body-md text-primary focus:outline-none focus:border-stripe-blue focus:ring-1 focus:ring-stripe-blue transition-colors font-mono" placeholder="0000 0000 0000 0000" type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 20px;">credit_card</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5">Validade</label>
+<input class="w-full bg-surface-container-lowest border border-border-light rounded-lg px-3 py-2.5 font-body-md text-body-md text-primary focus:outline-none focus:border-stripe-blue focus:ring-1 focus:ring-stripe-blue transition-colors font-mono text-center" placeholder="MM / AA" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5">CVC</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-border-light rounded-lg px-3 py-2.5 font-body-md text-body-md text-primary focus:outline-none focus:border-stripe-blue focus:ring-1 focus:ring-stripe-blue transition-colors font-mono text-center" placeholder="123" type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant cursor-help" style="font-size: 16px;">help_outline</span>
+</div>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5">Nome no Cartão</label>
+<input class="w-full bg-surface-container-lowest border border-border-light rounded-lg px-3 py-2.5 font-body-md text-body-md text-primary focus:outline-none focus:border-stripe-blue focus:ring-1 focus:ring-stripe-blue transition-colors" placeholder="Como impresso no cartão" type="text"/>
+</div>
+</div>
+<!-- Billing Address -->
+<div class="space-y-4">
+<h3 class="font-label-md text-label-md text-primary uppercase tracking-wider border-b border-border-light pb-2 mt-6">Endereço de Faturamento</h3>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5">País</label>
+<select class="w-full bg-surface-container-lowest border border-border-light rounded-lg px-3 py-2.5 font-body-md text-body-md text-primary focus:outline-none focus:border-stripe-blue focus:ring-1 focus:ring-stripe-blue transition-colors appearance-none cursor-pointer">
+<option>Brasil</option>
+<option>Estados Unidos</option>
+<option>Portugal</option>
+</select>
+</div>
+</div>
+<!-- Submit -->
+<div class="pt-6 border-t border-border-light">
+<button class="w-full bg-stripe-blue hover:bg-[#5249e6] text-white font-body-md font-medium text-body-md py-3.5 px-4 rounded-lg transition-colors flex justify-center items-center gap-2 shadow-sm" type="button">
+<span class="material-symbols-outlined" style="font-size: 20px;">lock</span>
+                            Pagar &amp; Iniciar Monitoramento
+                        </button>
+<p class="text-center font-label-sm text-label-sm text-on-surface-variant mt-4">
+                            Ao confirmar, você concorda com nossos <a class="text-stripe-blue hover:underline" href="#">Termos de Serviço</a> e <a class="text-stripe-blue hover:underline" href="#">Política de Privacidade</a>.
+                        </p>
+</div>
+</form>
+</div>
+<div class="bg-surface-container-low border-t border-border-light px-8 py-4 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+                    Processado de forma segura por <strong>Stripe</strong>
+</span>
+<div class="flex gap-2 opacity-60 grayscale">
+<div class="w-8 h-5 bg-border-light rounded flex items-center justify-center font-label-sm text-[8px]">VISA</div>
+<div class="w-8 h-5 bg-border-light rounded flex items-center justify-center font-label-sm text-[8px]">MC</div>
+<div class="w-8 h-5 bg-border-light rounded flex items-center justify-center font-label-sm text-[8px]">AMEX</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

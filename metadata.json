@@ -1,0 +1,8 @@
+{
+  "name": "AD Sentinel Master",
+  "description": "Plataforma SaaS multilocatária de segurança e auditoria para Active Directory e Microsoft 365 com IA Insights para MSPs e Administradores de TI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign Up - AD Sentinel Master</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#d1e4fb",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#e8f2ff",
+                    "outline": "#74777e",
+                    "secondary": "#4a3ee6",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#203243",
+                    "error": "#ba1a1a",
+                    "secondary-container": "#645cff",
+                    "on-background": "#091d2d",
+                    "border-light": "#E6EBF1",
+                    "tertiary-fixed-dim": "#25e531",
+                    "surface-container-low": "#edf4ff",
+                    "primary-container": "#0a2540",
+                    "background": "#f7f9ff",
+                    "on-primary-fixed-variant": "#314865",
+                    "surface-dim": "#c9dcf2",
+                    "surface-tint": "#49607e",
+                    "on-surface": "#091d2d",
+                    "success-vibrant": "#00D924",
+                    "surface-container": "#e3efff",
+                    "error-critical": "#DF1B41",
+                    "on-tertiary-fixed": "#002201",
+                    "on-primary-fixed": "#001c37",
+                    "outline-variant": "#c4c6ce",
+                    "on-secondary-fixed-variant": "#321ed2",
+                    "surface": "#f7f9ff",
+                    "on-surface-variant": "#43474d",
+                    "surface-variant": "#d1e4fb",
+                    "primary": "#000f22",
+                    "secondary-fixed-dim": "#c3c0ff",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#f7f9ff",
+                    "background-subtle": "#F6F9FC",
+                    "stripe-blue": "#635BFF",
+                    "tertiary-container": "#002b02",
+                    "warning-amber": "#F5A623",
+                    "surface-container-high": "#d8eaff",
+                    "slate-dark": "#0A2540",
+                    "on-tertiary-fixed-variant": "#005307",
+                    "primary-fixed": "#d2e4ff",
+                    "inverse-primary": "#b0c8eb",
+                    "primary-fixed-dim": "#b0c8eb",
+                    "tertiary": "#001200",
+                    "on-tertiary-container": "#00a117",
+                    "tertiary-fixed": "#75ff69",
+                    "on-secondary-container": "#fffbff",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#e2dfff",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#768dad",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#0f0069",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "gutter": "24px",
+                    "margin-desktop": "32px",
+                    "sidebar-width": "260px",
+                    "container-max": "1440px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "label-sm": ["JetBrains Mono"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-md": ["JetBrains Mono"],
+                    "display-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["13px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-subtle text-on-background antialiased min-h-screen flex items-center justify-center p-4">
+<!-- Main Container -->
+<main class="w-full max-w-[1000px] bg-surface-container-lowest border border-border-light rounded-xl overflow-hidden flex flex-col md:flex-row shadow-[0px_12px_24px_rgba(10,37,64,0.05)]">
+<!-- Left Panel: Form Section -->
+<div class="w-full md:w-[55%] p-8 md:p-12 flex flex-col justify-center">
+<!-- Brand -->
+<div class="flex items-center gap-2 mb-8">
+<span class="material-symbols-outlined text-stripe-blue text-[28px]" data-weight="fill">security</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">AD Sentinel Master</span>
+</div>
+<!-- Header -->
+<div class="mb-8">
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-2">Start your 14-day free trial</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">No credit card required. Cancel anytime.</p>
+</div>
+<!-- Step Indicator -->
+<div class="flex items-center gap-3 mb-8">
+<div class="flex items-center justify-center w-6 h-6 rounded-full bg-stripe-blue text-white font-label-sm text-label-sm">1</div>
+<span class="font-label-sm text-label-sm text-primary uppercase">Account Setup</span>
+<div class="h-px bg-border-light flex-grow mx-2"></div>
+<div class="flex items-center justify-center w-6 h-6 rounded-full border border-border-light text-outline font-label-sm text-label-sm">2</div>
+<span class="font-label-sm text-label-sm text-outline uppercase">Tenant config</span>
+</div>
+<!-- Form -->
+<form action="#" class="space-y-5">
+<!-- Full Name & Work Email Row -->
+<div class="flex flex-col sm:flex-row gap-5">
+<div class="flex-1">
+<label class="block font-label-md text-label-md text-primary mb-[4px]" for="fullName">Full Name</label>
+<input class="w-full h-[40px] px-3 font-body-sm text-body-sm bg-surface-container-lowest border border-border-light rounded-lg text-primary focus:outline-none focus:border-stripe-blue focus:ring-1 focus:ring-stripe-blue transition-colors placeholder:text-outline-variant" id="fullName" placeholder="Jane Doe" type="text"/>
+</div>
+<div class="flex-1">
+<label class="block font-label-md text-label-md text-primary mb-[4px]" for="workEmail">Work Email</label>
+<input class="w-full h-[40px] px-3 font-body-sm text-body-sm bg-surface-container-lowest border border-border-light rounded-lg text-primary focus:outline-none focus:border-stripe-blue focus:ring-1 focus:ring-stripe-blue transition-colors placeholder:text-outline-variant" id="workEmail" placeholder="jane@company.com" type="email"/>
+</div>
+</div>
+<!-- Company Name -->
+<div>
+<label class="block font-label-md text-label-md text-primary mb-[4px]" for="companyName">Company Name</label>
+<input class="w-full h-[40px] px-3 font-body-sm text-body-sm bg-surface-container-lowest border border-border-light rounded-lg text-primary focus:outline-none focus:border-stripe-blue focus:ring-1 focus:ring-stripe-blue transition-colors placeholder:text-outline-variant" id="companyName" placeholder="Acme Corp" type="text"/>
+</div>
+<!-- Password -->
+<div>
+<label class="block font-label-md text-label-md text-primary mb-[4px]" for="password">Password</label>
+<input class="w-full h-[40px] px-3 font-body-sm text-body-sm bg-surface-container-lowest border border-border-light rounded-lg text-primary focus:outline-none focus:border-stripe-blue focus:ring-1 focus:ring-stripe-blue transition-colors placeholder:text-outline-variant" id="password" placeholder="••••••••" type="password"/>
+<p class="mt-[4px] font-label-sm text-label-sm text-on-surface-variant">Must be at least 8 characters long.</p>
+</div>
+<!-- Submit Button -->
+<button class="w-full h-[40px] bg-stripe-blue hover:bg-[#5349e6] text-white font-label-md text-label-md rounded-lg transition-colors flex items-center justify-center gap-2 mt-2" type="submit">
+                    Create Account
+                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</form>
+<!-- Footer Links -->
+<div class="mt-8 pt-6 border-t border-border-light">
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center">
+                    By clicking "Create Account", you agree to our 
+                    <a class="text-stripe-blue hover:underline" href="#">Terms of Service</a> and 
+                    <a class="text-stripe-blue hover:underline" href="#">Privacy Policy</a>.
+                </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center mt-4">
+                    Already have an account? <a class="text-stripe-blue font-medium hover:underline" href="#">Log in</a>
+</p>
+</div>
+</div>
+<!-- Right Panel: Value Prop / Visual -->
+<div class="hidden md:flex md:w-[45%] bg-slate-dark relative overflow-hidden flex-col justify-between p-12 text-white">
+<!-- Abstract Background Graphic -->
+<div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(circle at 100% 0%, #635BFF 0%, transparent 60%);"></div>
+<div class="absolute bottom-0 right-0 w-full h-1/2 opacity-10 pointer-events-none" style="background-image: linear-gradient(to top, #635BFF, transparent);"></div>
+<div class="relative z-10">
+<div class="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-surface-container-lowest/10 backdrop-blur-sm border border-white/20 mb-6">
+<span class="material-symbols-outlined text-white text-[24px]">analytics</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-white mb-4">Unprecedented clarity for Active Directory.</h2>
+<p class="font-body-md text-body-md text-inverse-primary mb-8">Join thousands of IT administrators and MSPs who trust AD Sentinel Master to secure, audit, and monitor their critical infrastructure.</p>
+<ul class="space-y-4 font-body-sm text-body-sm text-inverse-primary">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-success-vibrant text-[20px] shrink-0">check_circle</span>
+                        Real-time security alerts and threat detection.
+                    </li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-success-vibrant text-[20px] shrink-0">check_circle</span>
+                        Comprehensive audit logs and compliance reporting.
+                    </li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-success-vibrant text-[20px] shrink-0">check_circle</span>
+                        Multi-tenant architecture built for modern MSPs.
+                    </li>
+</ul>
+</div>
+<!-- Testimonial -->
+<div class="relative z-10 mt-12 pt-8 border-t border-white/10">
+<p class="font-body-sm text-body-sm text-inverse-primary italic mb-4">"AD Sentinel changed how we manage our clients. The visibility into policy changes is unmatched."</p>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-lowest/20 flex items-center justify-center">
+<span class="font-label-sm text-label-sm text-white">JD</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-white">John Doe</p>
+<p class="font-label-sm text-label-sm text-inverse-primary/70">CTO, TechCorp</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

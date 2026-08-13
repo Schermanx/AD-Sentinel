@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Painel MSP - Gerenciar Locatários | AD Sentinel Master</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#c9dcf2",
+                        "tertiary-container": "#002b02",
+                        "background-subtle": "#F6F9FC",
+                        "on-tertiary-container": "#00a117",
+                        "inverse-surface": "#203243",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#d1e4fb",
+                        "background": "#f7f9ff",
+                        "on-primary-fixed-variant": "#314865",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#005307",
+                        "primary-fixed": "#d2e4ff",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#001200",
+                        "warning-amber": "#F5A623",
+                        "slate-dark": "#0A2540",
+                        "error-critical": "#DF1B41",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#e2dfff",
+                        "outline-variant": "#c4c6ce",
+                        "surface": "#f7f9ff",
+                        "success-vibrant": "#00D924",
+                        "tertiary-fixed": "#75ff69",
+                        "tertiary-fixed-dim": "#25e531",
+                        "surface-container-high": "#d8eaff",
+                        "surface-container-low": "#edf4ff",
+                        "border-light": "#E6EBF1",
+                        "primary": "#000f22",
+                        "secondary-container": "#645cff",
+                        "inverse-on-surface": "#e8f2ff",
+                        "surface-bright": "#f7f9ff",
+                        "primary-fixed-dim": "#b0c8eb",
+                        "secondary": "#4a3ee6",
+                        "on-background": "#091d2d",
+                        "on-secondary-fixed-variant": "#321ed2",
+                        "surface-tint": "#49607e",
+                        "outline": "#74777e",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#43474d",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-highest": "#d1e4fb",
+                        "on-error": "#ffffff",
+                        "on-surface": "#091d2d",
+                        "on-secondary-fixed": "#0f0069",
+                        "on-primary-container": "#768dad",
+                        "on-primary-fixed": "#001c37",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#002201",
+                        "inverse-primary": "#b0c8eb",
+                        "surface-container": "#e3efff",
+                        "primary-container": "#0a2540",
+                        "stripe-blue": "#635BFF"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "sidebar-width": "260px",
+                        "unit": "4px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["JetBrains Mono"],
+                        "headline-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9ff; }
+        .ambient-shadow { box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05); }
+        .critical-shadow { box-shadow: 0px 12px 24px rgba(10, 37, 64, 0.1); }
+        .table-row-hover:hover { background-color: #F9FAFB; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface h-screen flex overflow-hidden">
+<!-- TopNavBar (Mobile Only) -->
+<div class="md:hidden bg-surface flex justify-between items-center px-margin-mobile w-full h-16 sticky top-0 border-b border-border-light z-50">
+<div class="font-headline-sm text-headline-sm font-bold text-slate-dark">Sentinel Core</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer active:opacity-80 transition-opacity">search</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer active:opacity-80 transition-opacity">menu</span>
+</div>
+</div>
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex flex-col bg-background-subtle p-gutter w-sidebar-width border-r border-border-light h-full sticky top-0 shrink-0">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-8 h-8 bg-slate-dark rounded-md flex items-center justify-center text-white font-bold">S</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary leading-tight">AD Sentinel</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Master Admin</p>
+</div>
+</div>
+<div class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-white transition-all duration-200 ease-in-out transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-surface text-stripe-blue font-bold shadow-sm ambient-shadow" href="#">
+<span class="material-symbols-outlined text-stripe-blue" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="font-label-md text-label-md">Tenants</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-white transition-all duration-200 ease-in-out transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">security</span>
+<span class="font-label-md text-label-md">Security Audit</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-white transition-all duration-200 ease-in-out transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">cloud_done</span>
+<span class="font-label-md text-label-md">M365 Health</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-white transition-all duration-200 ease-in-out transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">verified_user</span>
+<span class="font-label-md text-label-md">Compliance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-white transition-all duration-200 ease-in-out transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">list_alt</span>
+<span class="font-label-md text-label-md">Logs</span>
+</a>
+</div>
+<div class="mt-auto space-y-1 pt-4 border-t border-border-light">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-white transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">business</span>
+<span class="font-label-md text-label-md">Organization</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-white transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">payments</span>
+<span class="font-label-md text-label-md">Billing</span>
+</a>
+<button class="w-full mt-4 bg-white border border-border-light text-slate-dark font-label-md text-label-md py-2 rounded-lg hover:bg-background-subtle transition-colors">
+                Upgrade Plan
+            </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col h-full overflow-hidden bg-background">
+<!-- Top App Bar (Desktop Contextual) -->
+<header class="hidden md:flex justify-between items-center px-margin-desktop py-4 bg-surface border-b border-border-light sticky top-0 z-10 w-full">
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 20px;">search</span>
+<input class="pl-10 pr-4 py-2 border border-border-light rounded-md bg-white text-body-sm font-body-sm focus:outline-none focus:border-stripe-blue focus:ring-1 focus:ring-stripe-blue transition-all w-64" placeholder="Buscar locatários..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:bg-background-subtle rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error-critical rounded-full"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-background-subtle rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="bg-stripe-blue text-white font-label-md text-label-md px-4 py-2 rounded-lg hover:bg-opacity-90 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                     Add Tenant
+                 </button>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-margin-mobile md:p-margin-desktop">
+<div class="max-w-container-max mx-auto">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-slate-dark mb-1">Painel MSP - Gerenciar Locatários</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Visão geral de todos os clientes, status de segurança e faturamento.</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-white border border-border-light text-slate-dark font-label-md text-label-md px-4 py-2 rounded-lg hover:bg-background-subtle transition-colors flex items-center gap-2 ambient-shadow">
+<span class="material-symbols-outlined" style="font-size: 18px;">filter_list</span>
+                            Filtros
+                        </button>
+</div>
+</div>
+<!-- KPI Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+<div class="bg-white p-5 rounded-xl border border-border-light ambient-shadow flex flex-col justify-between">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Total Locatários</span>
+<span class="material-symbols-outlined text-stripe-blue" style="font-variation-settings: 'FILL' 1;">business</span>
+</div>
+<div class="font-headline-md text-headline-md text-slate-dark">42</div>
+<div class="font-label-sm text-label-sm text-success-vibrant mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined" style="font-size: 14px;">trending_up</span> +3 este mês
+                        </div>
+</div>
+<div class="bg-white p-5 rounded-xl border border-border-light ambient-shadow flex flex-col justify-between border-l-4 border-l-error-critical">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Alertas Críticos</span>
+<span class="material-symbols-outlined text-error-critical" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="font-headline-md text-headline-md text-slate-dark">7</div>
+<div class="font-label-sm text-label-sm text-error-critical mt-2 flex items-center gap-1">
+                            Ação imediata necessária em 2 tenants
+                        </div>
+</div>
+<div class="bg-white p-5 rounded-xl border border-border-light ambient-shadow flex flex-col justify-between">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Saúde Média M365</span>
+<span class="material-symbols-outlined text-success-vibrant" style="font-variation-settings: 'FILL' 1;">health_and_safety</span>
+</div>
+<div class="font-headline-md text-headline-md text-slate-dark">94%</div>
+<div class="w-full bg-background-subtle h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-success-vibrant h-full rounded-full" style="width: 94%"></div>
+</div>
+</div>
+<div class="bg-white p-5 rounded-xl border border-border-light ambient-shadow flex flex-col justify-between">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Licenças Utilizadas</span>
+<span class="material-symbols-outlined text-stripe-blue" style="font-variation-settings: 'FILL' 1;">confirmation_number</span>
+</div>
+<div class="font-headline-md text-headline-md text-slate-dark">1,240 / 1,500</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-2">
+                            82% de utilização global
+                        </div>
+</div>
+</div>
+<!-- Tenant Data Table Container -->
+<div class="bg-white rounded-xl border border-border-light ambient-shadow overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-background-subtle border-b border-border-light">
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Cliente (Tenant)</th>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Health Score</th>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Alertas</th>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Licenças (M365)</th>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Status Financeiro</th>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Ações</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-slate-dark">
+<!-- Row 1 - Critical -->
+<tr class="border-b border-border-light table-row-hover transition-colors">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-background-subtle border border-border-light flex items-center justify-center font-bold text-stripe-blue">AC</div>
+<div>
+<div class="font-semibold">Acme Corp Indústrias</div>
+<div class="text-xs text-on-surface-variant">acme.onmicrosoft.com</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-semibold text-error-critical">62%</span>
+<span class="material-symbols-outlined text-error-critical" style="font-size: 16px;">trending_down</span>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex gap-1">
+<span class="bg-error-container text-on-error-container font-label-sm text-label-sm px-2 py-0.5 rounded-full flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-error-critical"></span> 3 Críticos</span>
+</div>
+</td>
+<td class="py-3 px-4">450 / 500 <span class="text-xs text-on-surface-variant">(90%)</span></td>
+<td class="py-3 px-4">
+<span class="bg-surface-container-high text-on-surface-variant border border-border-light font-label-sm text-label-sm px-2 py-0.5 rounded-sm uppercase">Pendente</span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="text-stripe-blue hover:text-secondary-container transition-colors p-1">
+<span class="material-symbols-outlined" style="font-size: 20px;">open_in_new</span>
+</button>
+<button class="text-on-surface-variant hover:text-slate-dark transition-colors p-1 ml-1">
+<span class="material-symbols-outlined" style="font-size: 20px;">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 - Healthy -->
+<tr class="border-b border-border-light table-row-hover transition-colors">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-background-subtle border border-border-light flex items-center justify-center font-bold text-stripe-blue">GL</div>
+<div>
+<div class="font-semibold">Global Logistics LTDA</div>
+<div class="text-xs text-on-surface-variant">global-log.onmicrosoft.com</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-semibold text-success-vibrant">98%</span>
+<span class="material-symbols-outlined text-success-vibrant" style="font-size: 16px;">check_circle</span>
+</div>
+</td>
+<td class="py-3 px-4">
+<span class="text-on-surface-variant text-xs">Sem alertas</span>
+</td>
+<td class="py-3 px-4">120 / 150 <span class="text-xs text-on-surface-variant">(80%)</span></td>
+<td class="py-3 px-4">
+<span class="bg-surface-container-high text-success-vibrant border border-border-light font-label-sm text-label-sm px-2 py-0.5 rounded-sm uppercase">Ativo</span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="text-stripe-blue hover:text-secondary-container transition-colors p-1">
+<span class="material-symbols-outlined" style="font-size: 20px;">open_in_new</span>
+</button>
+<button class="text-on-surface-variant hover:text-slate-dark transition-colors p-1 ml-1">
+<span class="material-symbols-outlined" style="font-size: 20px;">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 - Warning -->
+<tr class="border-b border-border-light table-row-hover transition-colors bg-surface-container-lowest">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-background-subtle border border-border-light flex items-center justify-center font-bold text-stripe-blue">TF</div>
+<div>
+<div class="font-semibold">TechFin Solutions</div>
+<div class="text-xs text-on-surface-variant">techfin.onmicrosoft.com</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-semibold text-warning-amber">85%</span>
+<span class="material-symbols-outlined text-warning-amber" style="font-size: 16px;">remove</span>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex gap-1">
+<span class="bg-surface-variant text-slate-dark font-label-sm text-label-sm px-2 py-0.5 rounded-full flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-warning-amber"></span> 2 Médios</span>
+</div>
+</td>
+<td class="py-3 px-4">85 / 90 <span class="text-xs text-error-critical font-medium">(94%)</span></td>
+<td class="py-3 px-4">
+<span class="bg-surface-container-high text-success-vibrant border border-border-light font-label-sm text-label-sm px-2 py-0.5 rounded-sm uppercase">Ativo</span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="text-stripe-blue hover:text-secondary-container transition-colors p-1">
+<span class="material-symbols-outlined" style="font-size: 20px;">open_in_new</span>
+</button>
+<button class="text-on-surface-variant hover:text-slate-dark transition-colors p-1 ml-1">
+<span class="material-symbols-outlined" style="font-size: 20px;">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="bg-background-subtle border-t border-border-light px-4 py-3 flex items-center justify-between">
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+                            Mostrando <span class="font-medium text-slate-dark">1</span> a <span class="font-medium text-slate-dark">3</span> de <span class="font-medium text-slate-dark">42</span> locatários
+                        </div>
+<div class="flex gap-1">
+<button class="px-2 py-1 border border-border-light rounded bg-white text-on-surface-variant hover:bg-background-subtle disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined" style="font-size: 18px;">chevron_left</span>
+</button>
+<button class="px-3 py-1 border border-border-light rounded bg-stripe-blue text-white font-label-md text-label-md">1</button>
+<button class="px-3 py-1 border border-border-light rounded bg-white text-slate-dark hover:bg-background-subtle font-label-md text-label-md">2</button>
+<button class="px-3 py-1 border border-border-light rounded bg-white text-slate-dark hover:bg-background-subtle font-label-md text-label-md">3</button>
+<span class="px-2 py-1 text-on-surface-variant">...</span>
+<button class="px-2 py-1 border border-border-light rounded bg-white text-slate-dark hover:bg-background-subtle">
+<span class="material-symbols-outlined" style="font-size: 18px;">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

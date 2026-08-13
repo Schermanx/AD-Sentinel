@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Painel MSP - Sentinel Core</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#314865",
+                    "primary": "#000f22",
+                    "on-primary-container": "#768dad",
+                    "surface-container-highest": "#d1e4fb",
+                    "secondary-fixed": "#e2dfff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#002201",
+                    "on-background": "#091d2d",
+                    "on-surface-variant": "#43474d",
+                    "background": "#f7f9ff",
+                    "surface-container": "#e3efff",
+                    "surface-container-high": "#d8eaff",
+                    "secondary-fixed-dim": "#c3c0ff",
+                    "inverse-primary": "#b0c8eb",
+                    "surface-tint": "#49607e",
+                    "on-tertiary-container": "#00a117",
+                    "error-critical": "#DF1B41",
+                    "primary-container": "#0a2540",
+                    "tertiary-fixed-dim": "#25e531",
+                    "border-light": "#E6EBF1",
+                    "on-error": "#ffffff",
+                    "on-surface": "#091d2d",
+                    "on-primary-fixed": "#001c37",
+                    "inverse-on-surface": "#e8f2ff",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#fffbff",
+                    "stripe-blue": "#635BFF",
+                    "surface-variant": "#d1e4fb",
+                    "secondary-container": "#645cff",
+                    "outline-variant": "#c4c6ce",
+                    "surface-bright": "#f7f9ff",
+                    "warning-amber": "#F5A623",
+                    "on-secondary-fixed": "#0f0069",
+                    "outline": "#74777e",
+                    "tertiary": "#001200",
+                    "surface-dim": "#c9dcf2",
+                    "primary-fixed-dim": "#b0c8eb",
+                    "slate-dark": "#0A2540",
+                    "success-vibrant": "#00D924",
+                    "secondary": "#4a3ee6",
+                    "on-tertiary-fixed-variant": "#005307",
+                    "tertiary-fixed": "#75ff69",
+                    "tertiary-container": "#002b02",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#edf4ff",
+                    "inverse-surface": "#203243",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#321ed2",
+                    "error": "#ba1a1a",
+                    "background-subtle": "#F6F9FC",
+                    "surface": "#f7f9ff",
+                    "primary-fixed": "#d2e4ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sidebar-width": "260px",
+                    "container-max": "1440px",
+                    "margin-desktop": "32px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "label-sm": [
+                            "JetBrains Mono"
+                    ],
+                    "headline-lg-mobile": [
+                            "Inter"
+                    ],
+                    "display-lg": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "headline-sm": [
+                            "Inter"
+                    ],
+                    "label-md": [
+                            "JetBrains Mono"
+                    ],
+                    "body-sm": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-sm": [
+                            "11px",
+                            {
+                                    "lineHeight": "14px",
+                                    "letterSpacing": "0.03em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-sm": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-md": [
+                            "13px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.02em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "body-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "30px",
+                            {
+                                    "lineHeight": "38px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .scale-98 { transform: scale(0.98); }
+        }
+    </style>
+</head>
+<body class="bg-background-subtle text-on-surface font-body-md antialiased overflow-x-hidden flex">
+<!-- SideNavBar (Shared Component) -->
+<aside class="hidden md:flex bg-surface-container-low text-on-surface font-label-md text-label-md fixed left-0 top-0 h-full w-sidebar-width z-50 border-r border-border-light flex flex-col h-full py-6 px-4 gap-4">
+<!-- Brand & Tenant Header -->
+<div class="flex flex-col gap-2 mb-4 px-2">
+<span class="font-headline-sm text-headline-sm font-black text-stripe-blue">Sentinel Core</span>
+<div class="flex items-center gap-3 mt-4">
+<div class="w-10 h-10 rounded bg-surface-container-high border border-border-light flex items-center justify-center overflow-hidden">
+<img alt="Tenant Logo" class="object-cover w-full h-full" data-alt="A clean, minimalist 3D rendering of an abstract corporate logo suitable for a high-end MSP tenant. The logo should feature sharp geometric shapes in deep blues and pristine whites on a light background, emphasizing security and precision. High-key lighting, modern corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVSuq8J1n9DW3l8QQ20BYEhiV3Y_2_V-nYsZcLLO7QCg38kzfOh7dqfeCA5oZmu8mFEIBss69Y9S4jeE1aAT2ChPVRg66g32MAf1aBDVPdZT_pd0TL0jFnPDh3XWFOTjohobEFlv1f_qMNKkBwzkGMIyyRARKg8ge2FSPTCmFES1e7EJ-zyawwf5VDPqxHi_TYEZ1mZYt57TZkciKgMrkONb3n8mTpvIajuMbaeP3IS5zjnOHNqJ7h8g"/>
+</div>
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface truncate">Global Admin</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Sentinel Core Managed</span>
+</div>
+</div>
+<button class="mt-2 text-left font-label-sm text-label-sm text-stripe-blue hover:text-secondary-container transition-colors px-1 py-0.5 rounded focus:outline-none focus:ring-2 focus:ring-stripe-blue focus:ring-opacity-50 w-max">Switch Tenant</button>
+</div>
+<!-- Main Navigation -->
+<nav class="flex-1 flex flex-col gap-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all duration-200 scale-98 active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-weight="regular">dashboard</span>
+<span>Enterprise Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-surface-container-highest text-primary font-semibold rounded-lg scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">hub</span>
+<span>MSP Panel</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all duration-200 scale-98 active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-weight="regular">warning</span>
+<span>Alert Center</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all duration-200 scale-98 active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-weight="regular">analytics</span>
+<span>Audit Logs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all duration-200 scale-98 active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-weight="regular">psychology</span>
+<span>AI Insights</span>
+</a>
+</nav>
+<!-- Footer Navigation -->
+<div class="flex flex-col gap-1 pt-4 border-t border-border-light">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all duration-200 scale-98 active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-weight="regular">dns</span>
+<span>System Health</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all duration-200 scale-98 active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-weight="regular">menu_book</span>
+<span>Documentation</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 md:ml-sidebar-width flex flex-col min-h-screen">
+<!-- TopNavBar (Shared Component) -->
+<header class="bg-surface-container-lowest text-primary font-body-md text-body-md fixed top-0 right-0 w-full md:w-[calc(100%-260px)] z-40 border-b border-border-light flex justify-between items-center h-16 px-gutter w-full">
+<div class="flex items-center gap-4 w-full max-w-md">
+<!-- Search Bar (on_left) -->
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-stripe-blue transition-colors pointer-events-none">search</span>
+<input class="w-full h-10 pl-10 pr-4 bg-background-subtle border border-border-light rounded focus:outline-none focus:border-stripe-blue focus:ring-1 focus:ring-stripe-blue transition-shadow font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant" placeholder="Pesquisar locatários, usuários ou alertas..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2 md:gap-4">
+<button aria-label="notifications" class="p-2 text-on-surface-variant hover:bg-background-subtle hover:text-primary rounded cursor-pointer active:opacity-80 transition-all focus:outline-none">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button aria-label="help" class="p-2 text-on-surface-variant hover:bg-background-subtle hover:text-primary rounded cursor-pointer active:opacity-80 transition-all focus:outline-none">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button aria-label="settings" class="p-2 text-on-surface-variant hover:bg-background-subtle hover:text-primary rounded cursor-pointer active:opacity-80 transition-all focus:outline-none">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden border border-border-light cursor-pointer active:opacity-80 transition-all ml-2">
+<img alt="Administrator profile" class="object-cover w-full h-full" data-alt="A professional headshot of an IT administrator, highly detailed, well-lit studio photography, neutral background. Light mode aesthetic, realistic corporate portrait emphasizing trust and competence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChomIu227VYmwaOBPhxEz5Pz0WfXINcPGH_4LdivVgqack-gJ3JMjj9wGqV8daBYy68Rup3C7Qxp-d6mzCgeaCvHemukS_752FR8YsZG2SRW2Hpfs8eu6Vwm64QA2SqRj-822VoaPE_gaAVIEE8YSxz6q4iOQ9sWjNogL3_DOAbTd0C2afvBBN_cCHmqnftunR40ZqNgRO8zsQZmjYXzZXh7DviKaeSkb_6oqeAjINTqrUDjBS7xOJuA"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 pt-16 p-margin-mobile md:p-margin-desktop w-full max-w-container-max mx-auto">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
+<div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-1">Painel MSP (Múltiplos Locatários)</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Visão geral da integridade da segurança e gerenciamento de faturamento de todos os clientes gerenciados.</p>
+</div>
+<div class="flex gap-3 w-full md:w-auto">
+<button class="flex-1 md:flex-none h-10 px-4 bg-surface-container-lowest border border-border-light text-on-surface font-body-sm text-body-sm rounded flex items-center justify-center gap-2 hover:bg-background-subtle transition-colors focus:outline-none">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Exportar Relatório
+                    </button>
+<button class="flex-1 md:flex-none h-10 px-4 bg-stripe-blue text-on-primary font-body-sm text-body-sm rounded hover:bg-secondary-container transition-colors focus:outline-none shadow-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        Novo Cliente
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Summary -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<!-- Widget 1: Health -->
+<div class="bg-surface-container-lowest border border-border-light rounded-lg p-6 flex flex-col relative overflow-hidden group">
+<div class="absolute right-0 top-0 w-32 h-32 bg-success-vibrant/5 rounded-bl-full -z-10 group-hover:scale-110 transition-transform duration-500"></div>
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-sm text-headline-sm text-primary">Índice Global de Integridade</h3>
+<span class="material-symbols-outlined text-success-vibrant">verified_user</span>
+</div>
+<div class="flex items-baseline gap-2 mb-2">
+<span class="font-display-lg text-display-lg text-primary">94%</span>
+<span class="font-body-sm text-body-sm text-success-vibrant flex items-center"><span class="material-symbols-outlined text-[16px]">arrow_upward</span> 2.1%</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-auto pt-4 border-t border-border-light border-opacity-50">Média em 148 locatários ativos</p>
+</div>
+<!-- Widget 2: Alerts -->
+<div class="bg-surface-container-lowest border border-border-light rounded-lg p-6 flex flex-col relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error-critical"></div>
+<div class="absolute right-0 top-0 w-32 h-32 bg-error-critical/5 rounded-bl-full -z-10 group-hover:scale-110 transition-transform duration-500"></div>
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-sm text-headline-sm text-primary">Alertas Críticos Ativos</h3>
+<button class="font-label-sm text-label-sm text-stripe-blue uppercase tracking-wide hover:underline focus:outline-none">Ver Todos</button>
+</div>
+<div class="flex items-baseline gap-2 mb-2">
+<span class="font-display-lg text-display-lg text-primary">12</span>
+<span class="font-body-sm text-body-sm text-error-critical flex items-center"><span class="material-symbols-outlined text-[16px]">arrow_upward</span> 4</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-auto pt-4 border-t border-border-light border-opacity-50">Necessitam de resolução imediata (SLA &lt; 1h)</p>
+</div>
+<!-- Widget 3: Billing -->
+<div class="bg-surface-container-lowest border border-border-light rounded-lg p-6 flex flex-col relative overflow-hidden group">
+<div class="absolute right-0 top-0 w-32 h-32 bg-stripe-blue/5 rounded-bl-full -z-10 group-hover:scale-110 transition-transform duration-500"></div>
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-sm text-headline-sm text-primary">Licenças Sincronizadas</h3>
+<span class="material-symbols-outlined text-stripe-blue">credit_card</span>
+</div>
+<div class="flex items-baseline gap-2 mb-2">
+<span class="font-display-lg text-display-lg text-primary">14.2k</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ 15k cota</span>
+</div>
+<!-- Minimal Sparkline Placeholder -->
+<div class="h-8 w-full mt-auto flex items-end gap-1 opacity-50">
+<div class="w-1/6 bg-stripe-blue h-1/4 rounded-t-sm"></div>
+<div class="w-1/6 bg-stripe-blue h-2/4 rounded-t-sm"></div>
+<div class="w-1/6 bg-stripe-blue h-1/4 rounded-t-sm"></div>
+<div class="w-1/6 bg-stripe-blue h-3/4 rounded-t-sm"></div>
+<div class="w-1/6 bg-stripe-blue h-2/4 rounded-t-sm"></div>
+<div class="w-1/6 bg-stripe-blue h-full rounded-t-sm"></div>
+</div>
+</div>
+</div>
+<!-- Client List Data Table -->
+<div class="bg-surface-container-lowest border border-border-light rounded-lg overflow-hidden flex flex-col">
+<!-- Table Header Actions -->
+<div class="p-4 border-b border-border-light flex flex-col sm:flex-row justify-between items-center gap-4 bg-background-subtle/50">
+<h2 class="font-headline-sm text-headline-sm text-primary m-0">Locatários Gerenciados</h2>
+<div class="flex gap-2 w-full sm:w-auto">
+<div class="relative flex-1 sm:w-64">
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">filter_list</span>
+<select class="w-full h-8 pl-8 pr-8 bg-surface-container-lowest border border-border-light rounded font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-stripe-blue appearance-none cursor-pointer">
+<option>Todos os Status</option>
+<option>Risco Detectado</option>
+<option>Sincronizando</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Table Content -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-background-subtle border-b border-border-light font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider">
+<th class="py-3 px-4 font-medium">Nome do Cliente</th>
+<th class="py-3 px-4 font-medium">Status de Segurança</th>
+<th class="py-3 px-4 font-medium text-right">Licenças (AD/M365)</th>
+<th class="py-3 px-4 font-medium text-center">Alertas Ativos</th>
+<th class="py-3 px-4 font-medium text-right">Faturamento</th>
+<th class="py-3 px-4 font-medium text-center w-12">Ação</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface divide-y divide-border-light">
+<!-- Row 1 (Critical) -->
+<tr class="hover:bg-background-subtle transition-colors group relative">
+<!-- Warning indicator line -->
+<td class="py-3 px-4 relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error-critical opacity-100"></div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center font-bold text-primary-container text-xs">AC</div>
+<div>
+<div class="font-semibold text-primary">Acme Corp Indústrias</div>
+<div class="text-on-surface-variant text-xs">acmecorp.onmicrosoft.com</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-1 rounded bg-error-container text-on-error-container font-label-sm text-label-sm uppercase tracking-wider">
+                                        Risco Detectado
+                                    </span>
+</td>
+<td class="py-3 px-4 text-right font-label-md text-label-md">1.250 / 1.300</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-error-critical text-white font-bold text-xs">3</span>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="flex items-center justify-end gap-1 text-success-vibrant">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                                        Em dia
+                                    </div>
+</td>
+<td class="py-3 px-4 text-center">
+<button class="text-on-surface-variant hover:text-stripe-blue focus:outline-none opacity-0 group-hover:opacity-100 transition-opacity p-1">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 (Healthy) -->
+<tr class="hover:bg-background-subtle transition-colors group">
+<td class="py-3 px-4 relative pl-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center font-bold text-primary-container text-xs">GT</div>
+<div>
+<div class="font-semibold text-primary">Global Tech Solutions</div>
+<div class="text-on-surface-variant text-xs">globaltech.onmicrosoft.com</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-1 rounded bg-success-vibrant/20 text-on-tertiary-fixed-variant font-label-sm text-label-sm uppercase tracking-wider">
+                                        Seguro
+                                    </span>
+</td>
+<td class="py-3 px-4 text-right font-label-md text-label-md">8,420 / 8,500</td>
+<td class="py-3 px-4 text-center text-on-surface-variant">-</td>
+<td class="py-3 px-4 text-right">
+<div class="flex items-center justify-end gap-1 text-success-vibrant">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                                        Em dia
+                                    </div>
+</td>
+<td class="py-3 px-4 text-center">
+<button class="text-on-surface-variant hover:text-stripe-blue focus:outline-none opacity-0 group-hover:opacity-100 transition-opacity p-1">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 (Warning) -->
+<tr class="hover:bg-background-subtle transition-colors group relative">
+<td class="py-3 px-4 relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-warning-amber opacity-100"></div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center font-bold text-primary-container text-xs">LL</div>
+<div>
+<div class="font-semibold text-primary">Logística Litoral SA</div>
+<div class="text-on-surface-variant text-xs">litoral.onmicrosoft.com</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-1 rounded bg-surface-container-high text-primary font-label-sm text-label-sm uppercase tracking-wider">
+                                        Sincronizando
+                                    </span>
+</td>
+<td class="py-3 px-4 text-right font-label-md text-label-md">450 / 450</td>
+<td class="py-3 px-4 text-center text-on-surface-variant">-</td>
+<td class="py-3 px-4 text-right">
+<div class="flex items-center justify-end gap-1 text-warning-amber">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+                                        Vence em 3 dias
+                                    </div>
+</td>
+<td class="py-3 px-4 text-center">
+<button class="text-on-surface-variant hover:text-stripe-blue focus:outline-none opacity-0 group-hover:opacity-100 transition-opacity p-1">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 (Healthy) -->
+<tr class="hover:bg-background-subtle transition-colors group">
+<td class="py-3 px-4 relative pl-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center font-bold text-primary-container text-xs">NV</div>
+<div>
+<div class="font-semibold text-primary">Nova Varejo Grupo</div>
+<div class="text-on-surface-variant text-xs">novavarejo.onmicrosoft.com</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-1 rounded bg-success-vibrant/20 text-on-tertiary-fixed-variant font-label-sm text-label-sm uppercase tracking-wider">
+                                        Seguro
+                                    </span>
+</td>
+<td class="py-3 px-4 text-right font-label-md text-label-md">3,100 / 3,500</td>
+<td class="py-3 px-4 text-center text-on-surface-variant">-</td>
+<td class="py-3 px-4 text-right">
+<div class="flex items-center justify-end gap-1 text-success-vibrant">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                                        Em dia
+                                    </div>
+</td>
+<td class="py-3 px-4 text-center">
+<button class="text-on-surface-variant hover:text-stripe-blue focus:outline-none opacity-0 group-hover:opacity-100 transition-opacity p-1">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="p-4 border-t border-border-light bg-surface-container-lowest flex justify-between items-center text-on-surface-variant font-body-sm text-body-sm">
+<span>Mostrando 1 a 4 de 148 locatários</span>
+<div class="flex gap-1">
+<button class="w-8 h-8 rounded border border-border-light flex items-center justify-center hover:bg-background-subtle disabled:opacity-50" disabled=""><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+<button class="w-8 h-8 rounded border border-border-light flex items-center justify-center hover:bg-background-subtle"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

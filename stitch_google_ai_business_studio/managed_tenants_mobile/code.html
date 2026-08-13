@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AD Sentinel - Tenant Management</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#d1e4fb",
+                    "inverse-primary": "#b0c8eb",
+                    "secondary": "#4a3ee6",
+                    "primary-fixed-dim": "#b0c8eb",
+                    "slate-dark": "#0A2540",
+                    "border-light": "#E6EBF1",
+                    "primary": "#000f22",
+                    "success-vibrant": "#00D924",
+                    "error-container": "#ffdad6",
+                    "surface-container-high": "#d8eaff",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#e8f2ff",
+                    "on-surface": "#091d2d",
+                    "on-secondary-fixed-variant": "#321ed2",
+                    "surface-dim": "#c9dcf2",
+                    "on-primary-fixed-variant": "#314865",
+                    "outline-variant": "#c4c6ce",
+                    "surface-container": "#e3efff",
+                    "on-surface-variant": "#43474d",
+                    "on-primary-container": "#768dad",
+                    "on-primary": "#ffffff",
+                    "error-critical": "#DF1B41",
+                    "inverse-surface": "#203243",
+                    "secondary-container": "#645cff",
+                    "on-tertiary-fixed": "#002201",
+                    "tertiary-fixed": "#75ff69",
+                    "tertiary": "#001200",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#d2e4ff",
+                    "tertiary-container": "#002b02",
+                    "secondary-fixed": "#e2dfff",
+                    "on-error-container": "#93000a",
+                    "background": "#f7f9ff",
+                    "on-tertiary-container": "#00a117",
+                    "surface-bright": "#f7f9ff",
+                    "outline": "#74777e",
+                    "error": "#ba1a1a",
+                    "on-background": "#091d2d",
+                    "secondary-fixed-dim": "#c3c0ff",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#fffbff",
+                    "on-tertiary-fixed-variant": "#005307",
+                    "stripe-blue": "#635BFF",
+                    "on-secondary": "#ffffff",
+                    "surface-container-low": "#edf4ff",
+                    "on-primary-fixed": "#001c37",
+                    "surface-tint": "#49607e",
+                    "warning-amber": "#F5A623",
+                    "surface-variant": "#d1e4fb",
+                    "tertiary-fixed-dim": "#25e531",
+                    "surface": "#f7f9ff",
+                    "on-secondary-fixed": "#0f0069",
+                    "background-subtle": "#F6F9FC",
+                    "primary-container": "#0a2540"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "container-max": "1440px",
+                    "margin-desktop": "32px",
+                    "sidebar-width": "260px",
+                    "unit": "4px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["JetBrains Mono"],
+                    "body-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-md": ["JetBrains Mono"],
+                    "headline-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["13px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #F6F9FC; /* background-subtle */
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface antialiased pt-16 pb-20">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface-container-lowest border-b border-border-light drop-shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="shield" style="font-variation-settings: 'FILL' 1;">shield</span>
+<h1 class="font-headline-md text-headline-md font-bold text-stripe-blue">AD Sentinel</h1>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center hover:bg-surface-container transition-colors scale-95 active:opacity-80">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" data-icon="search">search</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="px-margin-mobile pt-6 flex flex-col gap-6 max-w-container-max mx-auto">
+<!-- Header Section -->
+<section class="flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Managed Tenants</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">12 active organizations</p>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Avg Health</span>
+<div class="flex items-center gap-1 text-success-vibrant font-headline-sm text-headline-sm">
+<span>89%</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="trending_up">trending_up</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Filters -->
+<section class="flex gap-2 overflow-x-auto hide-scrollbar pb-1 -mx-margin-mobile px-margin-mobile">
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-stripe-blue text-on-primary font-label-md text-label-md border border-stripe-blue shadow-sm">All Tenants</button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md border border-border-light hover:bg-surface-container-low transition-colors">Critical Alerts (2)</button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md border border-border-light hover:bg-surface-container-low transition-colors">Billing Pending (1)</button>
+</section>
+<!-- Tenant List -->
+<section class="flex flex-col gap-4">
+<!-- Tenant Card: Acme Corp -->
+<div class="bg-surface-container-lowest border border-border-light rounded-xl p-4 shadow-sm flex flex-col gap-4 relative overflow-hidden">
+<!-- Status Accent Bar -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-success-vibrant"></div>
+<div class="flex justify-between items-start pl-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center border border-border-light">
+<span class="material-symbols-outlined text-primary" data-icon="domain">domain</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Acme Corp</h3>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">ID: TEN-8821</span>
+<span class="w-1 h-1 rounded-full bg-border-light"></span>
+<span class="font-label-sm text-label-sm text-success-vibrant uppercase flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span> Paid
+                                </span>
+</div>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-3 pl-2">
+<div class="bg-background-subtle rounded-lg p-3 border border-border-light flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Health Score</span>
+<div class="flex items-end gap-1">
+<span class="font-headline-md text-headline-md text-success-vibrant">98%</span>
+<span class="font-label-sm text-label-sm text-success-vibrant pb-1">Secure</span>
+</div>
+</div>
+<div class="bg-background-subtle rounded-lg p-3 border border-border-light flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Active Alerts</span>
+<div class="flex items-end gap-1">
+<span class="font-headline-md text-headline-md text-warning-amber">2</span>
+<span class="font-label-sm text-label-sm text-warning-amber pb-1">Low</span>
+</div>
+</div>
+</div>
+<div class="pl-2 pt-2 border-t border-border-light mt-1 flex justify-end">
+<button class="flex items-center gap-2 px-4 py-2 bg-stripe-blue text-on-primary rounded-lg font-label-md text-label-md hover:bg-stripe-blue/90 transition-colors shadow-sm active:scale-95 duration-150">
+<span>Switch Tenant</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Tenant Card: Global Logistics -->
+<div class="bg-surface-container-lowest border border-border-light rounded-xl p-4 shadow-sm flex flex-col gap-4 relative overflow-hidden">
+<!-- Status Accent Bar -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-warning-amber"></div>
+<div class="flex justify-between items-start pl-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center border border-border-light">
+<span class="material-symbols-outlined text-primary" data-icon="local_shipping">local_shipping</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Global Logistics</h3>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">ID: TEN-4492</span>
+<span class="w-1 h-1 rounded-full bg-border-light"></span>
+<span class="font-label-sm text-label-sm text-warning-amber uppercase flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]" data-icon="pending">pending</span> Pending
+                                </span>
+</div>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-3 pl-2">
+<div class="bg-background-subtle rounded-lg p-3 border border-border-light flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Health Score</span>
+<div class="flex items-end gap-1">
+<span class="font-headline-md text-headline-md text-warning-amber">72%</span>
+<span class="font-label-sm text-label-sm text-warning-amber pb-1">At Risk</span>
+</div>
+</div>
+<div class="bg-[#FFF5F5] dark:bg-error-container/20 rounded-lg p-3 border border-[#FEE2E2] dark:border-error-critical/30 flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-error-critical uppercase">Active Alerts</span>
+<div class="flex items-end gap-1">
+<span class="font-headline-md text-headline-md text-error-critical">15</span>
+<span class="font-label-sm text-label-sm text-error-critical pb-1">Critical</span>
+</div>
+</div>
+</div>
+<div class="pl-2 pt-2 border-t border-border-light mt-1 flex justify-end">
+<button class="flex items-center gap-2 px-4 py-2 bg-stripe-blue text-on-primary rounded-lg font-label-md text-label-md hover:bg-stripe-blue/90 transition-colors shadow-sm active:scale-95 duration-150">
+<span>Switch Tenant</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Add New Tenant CTA -->
+<button class="w-full py-4 border-2 border-dashed border-border-light rounded-xl text-on-surface-variant font-label-md text-label-md uppercase flex items-center justify-center gap-2 hover:bg-surface-container-low transition-colors hover:border-outline-variant hover:text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                Onboard New Tenant
+            </button>
+</section>
+<div class="h-8"></div> <!-- Bottom padding spacer -->
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container-lowest shadow-sm flex justify-around items-center h-16 px-margin-mobile pb-safe md:hidden drop-shadow-[0_-1px_2px_rgba(0,0,0,0.05)]">
+<!-- Health (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform duration-150" data-icon="health_and_safety">health_and_safety</span>
+<span class="font-label-sm text-label-sm mt-0.5">Health</span>
+</a>
+<!-- Audit (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform duration-150" data-icon="list_alt">list_alt</span>
+<span class="font-label-sm text-label-sm mt-0.5">Audit</span>
+</a>
+<!-- Alerts (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-colors group relative" href="#">
+<span class="absolute top-0 right-1 w-2 h-2 bg-error-critical rounded-full border border-surface-container-lowest"></span>
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform duration-150" data-icon="notifications">notifications</span>
+<span class="font-label-sm text-label-sm mt-0.5">Alerts</span>
+</a>
+<!-- Tenants (Active) -->
+<a class="flex flex-col items-center justify-center text-secondary font-bold group scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-secondary" data-icon="hub" style="font-variation-settings: 'FILL' 1;">hub</span>
+<span class="font-label-sm text-label-sm mt-0.5">Tenants</span>
+</a>
+</nav>
+</body></html>

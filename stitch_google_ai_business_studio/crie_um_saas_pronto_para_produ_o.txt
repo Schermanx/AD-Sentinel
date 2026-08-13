@@ -1,0 +1,38 @@
+Crie um SaaS pronto para produção chamado AD Sentinel Master.
+Build a production-ready SaaS called AD Sentinel Master.
+
+Requerimentos:
+Requirements:
+
+- Multi-tenant architecture
+- React + Vite + TypeScript
+- TailwindCSS
+- Supabase backend
+- Supabase Auth
+- PostgreSQL
+- RLS security
+- FastAPI backend
+- Microsoft Graph API integration
+- Active Directory auditing
+- Microsoft 365 auditing
+- License Cost Saving Engine
+- Device inventory
+- Alert Center
+- Email alerts
+- Teams alerts
+- AI Recommendation Engine using Gemini
+- PT-BR and EN-US languages
+- Admin panel
+- MSP panel
+- Enterprise dashboard
+- Netlify deployment
+- Responsive design
+- Mobile, tablet and desktop support
+- Clean Stripe-like UI
+- Production folder structure
+- OpenAPI documentation
+- Seed database
+- Example data
+- Complete SQL migrations
+
+Este é um projeto para faturar em dólar /euro / Libra/ Real com foco nas empresas internacionais.
