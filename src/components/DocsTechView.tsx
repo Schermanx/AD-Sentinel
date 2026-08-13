@@ -14,6 +14,7 @@ import {
   Database,
   Cloud
 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export const SUPABASE_PROJECT_INFO = {
   projectId: 'jqwlfiwwfhpibgybhbgd',
@@ -22,6 +23,9 @@ export const SUPABASE_PROJECT_INFO = {
 };
 
 export const DocsTechView: React.FC = () => {
+  const { language } = useLanguage();
+  const isPt = language === 'pt';
+
   const [activeTab, setActiveTab] = useState<'architecture' | 'powershell' | 'permissions' | 'diagnostics' | 'deploy'>('deploy');
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const [isRunningDiag, setIsRunningDiag] = useState(false);
@@ -166,14 +170,16 @@ Write-Host "Application ID: " $App.AppId
           <div>
             <div className="flex items-center space-x-2">
               <span className="text-xs font-bold text-[#635BFF] bg-[#635BFF]/10 px-2.5 py-0.5 rounded-full">
-                Documentação Técnica & Operacional
+                {isPt ? 'Documentação Técnica & Operacional' : 'Technical & Operations Manual'}
               </span>
             </div>
             <h2 className="text-2xl font-bold text-[#0A2540] mt-1 tracking-tight">
-              Cartilha Técnica & Guia de Arquitetura
+              {isPt ? 'Cartilha Técnica & Guia de Arquitetura' : 'Technical Playbook & Architecture Guide'}
             </h2>
             <p className="text-sm text-slate-500">
-              Especificações da stack, scripts de automação PowerShell, matriz de permissões Microsoft Graph e diagnóstico de saúde.
+              {isPt 
+                ? 'Especificações da stack, scripts de automação PowerShell, matriz de permissões Microsoft Graph e diagnóstico de saúde.'
+                : 'Stack specifications, automated PowerShell scripts, Microsoft Graph permissions matrix, and live health diagnostics.'}
             </p>
           </div>
 
@@ -194,7 +200,7 @@ Write-Host "Application ID: " $App.AppId
                 activeTab === 'architecture' ? 'bg-white text-[#0A2540] shadow-xs' : 'text-slate-500 hover:text-slate-800'
               }`}
             >
-              Arquitetura
+              {isPt ? 'Arquitetura' : 'Architecture'}
             </button>
             <button
               onClick={() => setActiveTab('powershell')}
@@ -202,7 +208,7 @@ Write-Host "Application ID: " $App.AppId
                 activeTab === 'powershell' ? 'bg-white text-[#0A2540] shadow-xs' : 'text-slate-500 hover:text-slate-800'
               }`}
             >
-              PowerShell Script
+              {isPt ? 'PowerShell Script' : 'PowerShell Automation'}
             </button>
             <button
               onClick={() => setActiveTab('permissions')}
@@ -210,7 +216,7 @@ Write-Host "Application ID: " $App.AppId
                 activeTab === 'permissions' ? 'bg-white text-[#0A2540] shadow-xs' : 'text-slate-500 hover:text-slate-800'
               }`}
             >
-              Permissões Graph
+              {isPt ? 'Permissões Graph' : 'Graph Scopes'}
             </button>
             <button
               onClick={() => setActiveTab('diagnostics')}
@@ -218,7 +224,7 @@ Write-Host "Application ID: " $App.AppId
                 activeTab === 'diagnostics' ? 'bg-white text-[#0A2540] shadow-xs' : 'text-slate-500 hover:text-slate-800'
               }`}
             >
-              Diagnóstico Live
+              {isPt ? 'Diagnóstico Live' : 'Live Diagnostics'}
             </button>
           </div>
         </div>
