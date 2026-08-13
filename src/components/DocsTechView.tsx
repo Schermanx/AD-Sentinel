@@ -14,7 +14,12 @@ import {
   Database,
   Cloud
 } from 'lucide-react';
-import { SUPABASE_PROJECT_INFO } from '../lib/supabase';
+
+export const SUPABASE_PROJECT_INFO = {
+  projectId: 'jqwlfiwwfhpibgybhbgd',
+  projectUrl: 'https://jqwlfiwwfhpibgybhbgd.supabase.co',
+  region: 'sa-east-1 (South America - São Paulo)'
+};
 
 export const DocsTechView: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'architecture' | 'powershell' | 'permissions' | 'diagnostics' | 'deploy'>('deploy');
