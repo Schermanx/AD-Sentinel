@@ -31,10 +31,11 @@ import { OnboardingView } from './components/OnboardingView';
 import { BillingView } from './components/BillingView';
 import { TeamView } from './components/TeamView';
 import { DocsTechView } from './components/DocsTechView';
+import { LandingPageView } from './components/LandingPageView';
 import { Menu, CheckCircle2, AlertTriangle, ShieldCheck } from 'lucide-react';
 
 export function App() {
-  const [activeView, setActiveView] = useState<ActiveView>('dashboard');
+  const [activeView, setActiveView] = useState<ActiveView>('landing');
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [currentUserRole, setCurrentUserRole] = useState<UserRole>('MSP_ADMIN');
 
@@ -326,6 +327,20 @@ export function App() {
     setTeamMembers(prev => prev.filter(m => m.id !== id));
     showToast('Membro removido da equipe.');
   };
+
+  if (activeView === 'landing') {
+    return (
+      <LandingPageView
+        onEnterWorkspace={() => {
+          setActiveView('dashboard');
+          showToast('Bem-vindo à Área de Trabalho do AD Sentinel Master!');
+        }}
+        onNavigateToView={(view) => {
+          setActiveView(view);
+        }}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#F6F9FC] flex flex-col antialiased text-[#091D2D]">

@@ -137,6 +137,7 @@ export interface PlanConfig {
 }
 
 export type ActiveView = 
+  | 'landing'
   | 'dashboard'
   | 'alerts'
   | 'audit_logs'

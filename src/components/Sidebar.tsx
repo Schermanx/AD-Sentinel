@@ -12,7 +12,8 @@ import {
   ShieldCheck,
   ChevronRight,
   Headphones,
-  Sliders
+  Sliders,
+  Globe
 } from 'lucide-react';
 import { ActiveView, SecurityAlert } from '../types';
 
@@ -35,8 +36,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   const navItems = [
     {
+      id: 'landing' as ActiveView,
+      label: 'Página Institucional (Landing)',
+      icon: Globe,
+      badge: 'Home',
+      badgeColor: 'bg-indigo-100 text-indigo-700',
+    },
+    {
       id: 'dashboard' as ActiveView,
-      label: 'Visão Geral',
+      label: 'Visão Geral (Painel)',
       icon: LayoutDashboard,
       badge: null,
     },
