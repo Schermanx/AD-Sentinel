@@ -12,9 +12,13 @@ import {
   User,
   SlidersHorizontal,
   ExternalLink,
-  Sparkles
+  Sparkles,
+  HelpCircle,
+  CreditCard
 } from 'lucide-react';
 import { Tenant, SecurityAlert, UserRole } from '../types';
+import { useLanguage } from '../context/LanguageContext';
+import { LanguageSelector } from './LanguageSelector';
 
 interface NavbarProps {
   tenants: Tenant[];
@@ -27,6 +31,9 @@ interface NavbarProps {
   isSyncing: boolean;
   onOpenAlerts: () => void;
   onOpenAIInsights: () => void;
+  onOpenPushingGuide: () => void;
+  onOpenSubscriptionModal: () => void;
+  trialDaysLeft?: number;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -39,8 +46,12 @@ export const Navbar: React.FC<NavbarProps> = ({
   onSyncNow,
   isSyncing,
   onOpenAlerts,
-  onOpenAIInsights
+  onOpenAIInsights,
+  onOpenPushingGuide,
+  onOpenSubscriptionModal,
+  trialDaysLeft = 14
 }) => {
+  const { language, t } = useLanguage();
   const [showNotifications, setShowNotifications] = useState(false);
   const [showRoleMenu, setShowRoleMenu] = useState(false);
 
@@ -48,18 +59,24 @@ export const Navbar: React.FC<NavbarProps> = ({
   const criticalCount = openAlerts.filter(a => a.severity === 'CRITICAL').length;
   const currentTenant = tenants.find(t => t.id === selectedTenantId);
 
-  const roleLabels: Record<UserRole, { label: string; badge: string }> = {
+  const roleLabels: Record<UserRole, { label: string; badge: string }> = language === 'pt' ? {
     MSP_ADMIN: { label: 'MSP Admin (Master)', badge: 'bg-[#635BFF]/10 text-[#635BFF]' },
     SOC_LEAD: { label: 'Líder SOC Security', badge: 'bg-red-500/10 text-red-600' },
     SECURITY_ANALYST: { label: 'Analista de Segurança', badge: 'bg-amber-500/10 text-amber-600' },
     IT_AUDITOR: { label: 'Auditor de Conformidade', badge: 'bg-blue-500/10 text-blue-600' },
     READ_ONLY: { label: 'Visualizador (Read-Only)', badge: 'bg-slate-500/10 text-slate-600' },
+  } : {
+    MSP_ADMIN: { label: 'MSP Admin (Master)', badge: 'bg-[#635BFF]/10 text-[#635BFF]' },
+    SOC_LEAD: { label: 'SOC Security Lead', badge: 'bg-red-500/10 text-red-600' },
+    SECURITY_ANALYST: { label: 'Security Analyst', badge: 'bg-amber-500/10 text-amber-600' },
+    IT_AUDITOR: { label: 'Compliance Auditor', badge: 'bg-blue-500/10 text-blue-600' },
+    READ_ONLY: { label: 'Read-Only Viewer', badge: 'bg-slate-500/10 text-slate-600' },
   };
 
   return (
-    <header className="h-16 bg-white border-b border-[#E6EBF1] sticky top-0 z-30 px-4 sm:px-6 flex items-center justify-between shadow-xs">
+    <header className="h-16 bg-white border-b border-[#E6EBF1] sticky top-0 z-30 px-3 sm:px-6 flex items-center justify-between shadow-xs">
       {/* Left section: Tenant Switcher */}
-      <div className="flex items-center space-x-3 sm:space-x-4">
+      <div className="flex items-center space-x-2 sm:space-x-4">
         <div className="flex items-center space-x-2 text-[#0A2540] font-semibold text-sm">
           <div className="w-8 h-8 rounded-lg bg-[#0A2540] text-white flex items-center justify-center font-bold text-xs shadow-xs">
             AD
@@ -82,7 +99,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onChange={(e) => onSelectTenant(e.target.value)}
               className="bg-transparent text-xs font-semibold text-[#091D2D] focus:outline-none cursor-pointer pr-4"
             >
-              <option value="all">🏢 Todos os Locatários (Consolidado MSP)</option>
+              <option value="all">🏢 {t.allTenantsConsolidated}</option>
               {tenants.map(t => (
                 <option key={t.id} value={t.id}>
                   {t.name} ({t.domain})
@@ -96,22 +113,46 @@ export const Navbar: React.FC<NavbarProps> = ({
         {currentTenant && (
           <div className="hidden lg:flex items-center space-x-1.5 text-xs bg-emerald-50 text-emerald-700 font-medium px-2.5 py-1 rounded-full border border-emerald-200">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>Saúde: {currentTenant.healthScore}%</span>
+            <span>{language === 'pt' ? 'Saúde' : 'Health'}: {currentTenant.healthScore}%</span>
           </div>
         )}
       </div>
 
-      {/* Right section: Sync, Search, AI, Notifications, User */}
-      <div className="flex items-center space-x-2 sm:space-x-3">
+      {/* Right section: Sync, Search, AI, Guide, Trial, Notifications, User */}
+      <div className="flex items-center space-x-1.5 sm:space-x-2.5">
+        {/* Language Selector */}
+        <LanguageSelector variant="light" />
+
+        {/* Interactive Pushing Guide Button */}
+        <button
+          onClick={onOpenPushingGuide}
+          className="flex items-center space-x-1 text-xs font-bold text-slate-700 hover:text-[#635BFF] bg-slate-50 hover:bg-[#635BFF]/10 border border-slate-200 px-2.5 py-1.5 rounded-lg transition-all cursor-pointer"
+          title={language === 'pt' ? 'Abrir Guia Passo a Passo de Operação e Azure AD' : 'Open Azure AD Operations Step-by-Step Guide'}
+        >
+          <HelpCircle className="w-4 h-4 text-[#635BFF]" />
+          <span className="hidden lg:inline">{t.stepByStepGuide}</span>
+        </button>
+
+        {/* 14-Day Free Trial Button */}
+        <button
+          onClick={onOpenSubscriptionModal}
+          className="flex items-center space-x-1.5 text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 px-2.5 py-1.5 rounded-lg transition-all cursor-pointer"
+          title={language === 'pt' ? 'Ativar Teste de 14 Dias / Cadastrar Cartão' : 'Activate 14-Day Trial / Register Card'}
+        >
+          <CreditCard className="w-3.5 h-3.5 text-emerald-600" />
+          <span className="hidden sm:inline">{t.trialDays}</span>
+          <span className="text-[10px] bg-emerald-600 text-white font-mono px-1 rounded-full">{trialDaysLeft}d</span>
+        </button>
+
         {/* Sync Button */}
         <button
           onClick={onSyncNow}
           disabled={isSyncing}
           className="flex items-center space-x-1.5 text-xs font-medium text-slate-700 hover:text-[#0A2540] bg-[#F6F9FC] hover:bg-slate-100 border border-[#E6EBF1] px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer"
-          title="Sincronizar dados com Microsoft Graph API"
+          title={language === 'pt' ? 'Sincronizar dados com Microsoft Graph API' : 'Sync data with Microsoft Graph API'}
         >
           <RefreshCw className={`w-3.5 h-3.5 text-slate-600 ${isSyncing ? 'animate-spin text-[#635BFF]' : ''}`} />
-          <span className="hidden sm:inline">{isSyncing ? 'Sincronizando...' : 'Graph Sync'}</span>
+          <span className="hidden xl:inline">{isSyncing ? t.syncing : t.graphSync}</span>
         </button>
 
         {/* AI Insights Quick Trigger */}
@@ -120,7 +161,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="flex items-center space-x-1.5 text-xs font-semibold text-white bg-linear-to-r from-[#635BFF] to-[#4A3EE6] hover:opacity-95 px-3 py-1.5 rounded-lg shadow-xs transition-opacity cursor-pointer"
         >
           <Sparkles className="w-3.5 h-3.5" />
-          <span className="hidden md:inline">IA Insights</span>
+          <span className="hidden md:inline">{t.aiInsights}</span>
         </button>
 
         {/* Notifications Dropdown */}
@@ -221,7 +262,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 ))}
               </div>
               <div className="px-4 py-2 border-t border-slate-100 text-[11px] text-slate-400">
-                Tenant: contatoscherman@gmail.com
+                Tenant: contatoschermann@gmail.com
               </div>
             </div>
           )}

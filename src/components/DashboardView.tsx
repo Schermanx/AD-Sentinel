@@ -21,6 +21,7 @@ import {
   Layers
 } from 'lucide-react';
 import { Tenant, SecurityAlert, AuditLog, ActiveView } from '../types';
+import { useLanguage } from '../context/LanguageContext';
 
 interface DashboardViewProps {
   tenants: Tenant[];
@@ -41,6 +42,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onOpenAlertDetail,
   onSimulateThreat,
 }) => {
+  const { language } = useLanguage();
+  const isPt = language === 'pt';
+  const currencySymbol = isPt ? 'R$' : '$';
+  const savingsMultiplier = isPt ? 1 : 0.2;
+
   const filteredTenants = selectedTenantId === 'all' 
     ? tenants 
     : tenants.filter(t => t.id === selectedTenantId);
@@ -72,13 +78,19 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <span className="text-xs font-bold uppercase tracking-wider text-[#635BFF] bg-[#635BFF]/10 px-2.5 py-0.5 rounded-full">
               Enterprise SOC Hub
             </span>
-            <span className="text-xs text-slate-400">Microsoft Graph API Conectada</span>
+            <span className="text-xs text-slate-400">
+              {isPt ? 'Microsoft Graph API Conectada' : 'Microsoft Graph API Connected'}
+            </span>
           </div>
           <h2 className="text-2xl font-bold text-[#0A2540] mt-1 tracking-tight">
-            {selectedTenantId === 'all' ? 'Painel de Controle Central MSP' : filteredTenants[0]?.name}
+            {selectedTenantId === 'all' 
+              ? (isPt ? 'Painel de Controle Central MSP' : 'MSP Central Control Panel') 
+              : filteredTenants[0]?.name}
           </h2>
           <p className="text-sm text-slate-500 mt-0.5">
-            Monitorando identidades do Active Directory, políticas de Acesso Condicional e despesas com M365.
+            {isPt 
+              ? 'Monitorando identidades do Active Directory, políticas de Acesso Condicional e despesas com M365.'
+              : 'Monitoring Active Directory identities, Conditional Access policies, and M365 license expenses.'}
           </p>
         </div>
 
@@ -89,7 +101,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             className="text-xs font-semibold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 px-3 py-2 rounded-xl transition-colors flex items-center space-x-1.5 cursor-pointer"
           >
             <Zap className="w-3.5 h-3.5 text-red-600" />
-            <span>Simular Força Bruta</span>
+            <span>{isPt ? 'Simular Força Bruta' : 'Simulate Brute Force'}</span>
           </button>
 
           <button
@@ -97,7 +109,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             className="text-xs font-semibold text-orange-700 bg-orange-50 hover:bg-orange-100 border border-orange-200 px-3 py-2 rounded-xl transition-colors flex items-center space-x-1.5 cursor-pointer"
           >
             <ShieldAlert className="w-3.5 h-3.5 text-orange-600" />
-            <span>Simular Elevação Admin</span>
+            <span>{isPt ? 'Simular Elevação Admin' : 'Simulate Admin Elevation'}</span>
           </button>
 
           <button
@@ -105,7 +117,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             className="text-xs font-semibold text-white bg-[#635BFF] hover:bg-[#4A3EE6] px-3.5 py-2 rounded-xl shadow-xs transition-colors flex items-center space-x-1.5 cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Auditoria Gemini IA</span>
+            <span>{isPt ? 'Auditoria Gemini IA' : 'Gemini AI Audit'}</span>
           </button>
         </div>
       </div>
@@ -115,7 +127,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         {/* Card 1: Health Score */}
         <div className="bg-white rounded-2xl p-5 border border-[#E6EBF1] shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Índice de Saúde AD / M365</span>
+            <span className="text-xs font-semibold text-slate-500">
+              {isPt ? 'Índice de Saúde AD / M365' : 'AD / M365 Health Score'}
+            </span>
             <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
               <ShieldCheck className="w-4 h-4" />
             </div>
@@ -126,7 +140,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <span className="text-sm font-semibold text-slate-400">/100</span>
             </div>
             <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full flex items-center">
-              <ArrowUpRight className="w-3 h-3 mr-0.5" /> +4% vs mês ant.
+              <ArrowUpRight className="w-3 h-3 mr-0.5" /> {isPt ? '+4% vs mês ant.' : '+4% vs prev. mo.'}
             </span>
           </div>
           <div className="mt-3 w-full bg-slate-100 h-2 rounded-full overflow-hidden">
@@ -138,64 +152,72 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             />
           </div>
           <p className="text-[11px] text-slate-500 mt-2">
-            Adesão MFA global: <span className="font-semibold text-slate-700">{avgMfa}%</span>
+            {isPt ? 'Adesão MFA global:' : 'Global MFA adoption:'} <span className="font-semibold text-slate-700">{avgMfa}%</span>
           </p>
         </div>
 
         {/* Card 2: Monitored Users */}
         <div className="bg-white rounded-2xl p-5 border border-[#E6EBF1] shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Contas & Licenças Ativas</span>
+            <span className="text-xs font-semibold text-slate-500">
+              {isPt ? 'Contas & Licenças Ativas' : 'Active Accounts & Seats'}
+            </span>
             <div className="w-8 h-8 rounded-xl bg-[#635BFF]/10 text-[#635BFF] flex items-center justify-center">
               <Users className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline justify-between">
             <span className="text-3xl font-extrabold text-[#0A2540]">
-              {totalUsers.toLocaleString('pt-BR')}
+              {totalUsers.toLocaleString(isPt ? 'pt-BR' : 'en-US')}
             </span>
             <span className="text-xs font-semibold text-[#635BFF] bg-[#635BFF]/10 px-2 py-0.5 rounded-full">
-              {filteredTenants.length} Tenants
+              {filteredTenants.length} {isPt ? 'Tenants' : 'Tenants'}
             </span>
           </div>
           <p className="text-xs text-slate-500 mt-3 flex items-center justify-between">
-            <span>Licenças ociosas:</span>
-            <span className="font-bold text-amber-600">{unassignedLic} unidades</span>
+            <span>{isPt ? 'Licenças ociosas:' : 'Unused seats:'}</span>
+            <span className="font-bold text-amber-600">{unassignedLic} {isPt ? 'unidades' : 'units'}</span>
           </p>
-          <p className="text-[11px] text-slate-400 mt-0.5">Sincronizado em tempo real</p>
+          <p className="text-[11px] text-slate-400 mt-0.5">
+            {isPt ? 'Sincronizado em tempo real' : 'Real-time synchronization'}
+          </p>
         </div>
 
         {/* Card 3: License Cost Savings */}
         <div className="bg-white rounded-2xl p-5 border border-[#E6EBF1] shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Economia em Licenças (Ano)</span>
+            <span className="text-xs font-semibold text-slate-500">
+              {isPt ? 'Economia em Licenças (Ano)' : 'Annual License Savings'}
+            </span>
             <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
               <DollarSign className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline justify-between">
             <span className="text-2xl font-extrabold text-emerald-600">
-              R$ {totalSavings.toLocaleString('pt-BR')}
+              {currencySymbol} {(totalSavings * savingsMultiplier).toLocaleString(isPt ? 'pt-BR' : 'en-US', { maximumFractionDigits: 0 })}
             </span>
             <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
-              Oportunidade
+              {isPt ? 'Oportunidade' : 'Opportunity'}
             </span>
           </div>
           <p className="text-xs text-slate-500 mt-3">
-            Baseado em desatribuição e downgrade M365 E5 → E3
+            {isPt ? 'Baseado em desatribuição e downgrade M365 E5 → E3' : 'Based on unassigned seats & M365 E5 → E3 downgrade'}
           </p>
           <button 
             onClick={() => setActiveView('billing')}
-            className="text-[11px] font-bold text-[#635BFF] hover:underline mt-1 block"
+            className="text-[11px] font-bold text-[#635BFF] hover:underline mt-1 block cursor-pointer"
           >
-            Ver Detalhes do Otimizador →
+            {isPt ? 'Ver Detalhes do Otimizador →' : 'View FinOps Optimizer →'}
           </button>
         </div>
 
         {/* Card 4: Critical Incidents */}
         <div className="bg-white rounded-2xl p-5 border border-[#E6EBF1] shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Alertas de Risco Alto/Crítico</span>
+            <span className="text-xs font-semibold text-slate-500">
+              {isPt ? 'Alertas de Risco Alto/Crítico' : 'High/Critical Risk Alerts'}
+            </span>
             <div className="w-8 h-8 rounded-xl bg-red-50 text-red-600 flex items-center justify-center">
               <ShieldAlert className="w-4 h-4" />
             </div>
@@ -205,17 +227,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               {openCriticalAlerts.length + openHighAlerts.length}
             </span>
             <span className="text-xs font-semibold text-red-700 bg-red-50 px-2 py-0.5 rounded-full">
-              {openCriticalAlerts.length} Críticos
+              {openCriticalAlerts.length} {isPt ? 'Críticos' : 'Critical'}
             </span>
           </div>
           <p className="text-xs text-slate-500 mt-3">
-            Requer ação do analista de segurança
+            {isPt ? 'Requer ação do analista de segurança' : 'Requires security analyst action'}
           </p>
           <button 
             onClick={() => setActiveView('alerts')}
-            className="text-[11px] font-bold text-red-600 hover:underline mt-1 block"
+            className="text-[11px] font-bold text-red-600 hover:underline mt-1 block cursor-pointer"
           >
-            Investigar na Central →
+            {isPt ? 'Investigar na Central →' : 'Investigate in SOC Center →'}
           </button>
         </div>
       </div>
@@ -229,15 +251,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <div>
                 <h3 className="text-base font-bold text-[#0A2540] flex items-center space-x-2">
                   <ShieldAlert className="w-4 h-4 text-red-500" />
-                  <span>Incidentes Recentes de Segurança</span>
+                  <span>{isPt ? 'Incidentes Recentes de Segurança' : 'Recent Security Incidents'}</span>
                 </h3>
-                <p className="text-xs text-slate-500">Análise heurística e correlação de eventos Entra ID</p>
+                <p className="text-xs text-slate-500">
+                  {isPt ? 'Análise heurística e correlação de eventos Entra ID' : 'Heuristic analysis and Entra ID event correlation'}
+                </p>
               </div>
               <button
                 onClick={() => setActiveView('alerts')}
-                className="text-xs font-semibold text-[#635BFF] hover:underline flex items-center"
+                className="text-xs font-semibold text-[#635BFF] hover:underline flex items-center cursor-pointer"
               >
-                <span>Ver todos ({filteredAlerts.length})</span>
+                <span>{isPt ? `Ver todos (${filteredAlerts.length})` : `View all (${filteredAlerts.length})`}</span>
                 <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
               </button>
             </div>
@@ -282,13 +306,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                       alert.status === 'INVESTIGATING' ? 'bg-amber-50 text-amber-600 border border-amber-200' :
                       'bg-emerald-50 text-emerald-600 border border-emerald-200'
                     }`}>
-                      {alert.status === 'OPEN' ? 'Aberto' : alert.status === 'INVESTIGATING' ? 'Em Análise' : 'Resolvido'}
+                      {alert.status === 'OPEN' ? (isPt ? 'Aberto' : 'Open') : alert.status === 'INVESTIGATING' ? (isPt ? 'Em Análise' : 'Investigating') : (isPt ? 'Resolvido' : 'Resolved')}
                     </span>
                     <button
                       onClick={(e) => { e.stopPropagation(); onOpenAlertDetail(alert); }}
                       className="text-xs font-semibold text-white bg-[#0A2540] hover:bg-[#635BFF] px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
                     >
-                      Investigar
+                      {isPt ? 'Investigar' : 'Investigate'}
                     </button>
                   </div>
                 </div>
@@ -302,15 +326,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <div>
                 <h3 className="text-base font-bold text-[#0A2540] flex items-center space-x-2">
                   <Activity className="w-4 h-4 text-emerald-500" />
-                  <span>Fluxo em Tempo Real de Auditoria</span>
+                  <span>{isPt ? 'Fluxo em Tempo Real de Auditoria' : 'Real-time Audit Trail Stream'}</span>
                 </h3>
-                <p className="text-xs text-slate-500">Eventos de Sign-in, Mudança de Funções e Políticas</p>
+                <p className="text-xs text-slate-500">
+                  {isPt ? 'Eventos de Sign-in, Mudança de Funções e Políticas' : 'Sign-in, Role Escalation, and Policy Events'}
+                </p>
               </div>
               <button
                 onClick={() => setActiveView('audit_logs')}
-                className="text-xs font-semibold text-[#635BFF] hover:underline flex items-center"
+                className="text-xs font-semibold text-[#635BFF] hover:underline flex items-center cursor-pointer"
               >
-                <span>Painel Completo</span>
+                <span>{isPt ? 'Painel Completo' : 'Full Trail'}</span>
                 <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
               </button>
             </div>
@@ -319,11 +345,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <table className="w-full text-left text-xs">
                 <thead>
                   <tr className="text-slate-400 border-b border-slate-100 text-[11px] uppercase">
-                    <th className="pb-2 font-semibold">Horário</th>
-                    <th className="pb-2 font-semibold">Usuário / Ator</th>
-                    <th className="pb-2 font-semibold">Ação Registrada</th>
+                    <th className="pb-2 font-semibold">{isPt ? 'Horário' : 'Time'}</th>
+                    <th className="pb-2 font-semibold">{isPt ? 'Usuário / Ator' : 'User / Actor'}</th>
+                    <th className="pb-2 font-semibold">{isPt ? 'Ação Registrada' : 'Recorded Action'}</th>
                     <th className="pb-2 font-semibold">Status</th>
-                    <th className="pb-2 font-semibold">Risco</th>
+                    <th className="pb-2 font-semibold">{isPt ? 'Risco' : 'Risk'}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -370,13 +396,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-sm font-bold text-[#0A2540] flex items-center space-x-2">
                 <Layers className="w-4 h-4 text-[#635BFF]" />
-                <span>Locatários MSP Gerenciados</span>
+                <span>{isPt ? 'Locatários MSP Gerenciados' : 'Managed MSP Tenants'}</span>
               </h3>
               <button
                 onClick={() => setActiveView('msp_tenants')}
-                className="text-xs font-semibold text-[#635BFF] hover:underline"
+                className="text-xs font-semibold text-[#635BFF] hover:underline cursor-pointer"
               >
-                Gerenciar
+                {isPt ? 'Gerenciar' : 'Manage'}
               </button>
             </div>
 
@@ -387,10 +413,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     <p className="text-xs font-bold text-slate-800">{t.name}</p>
                     <p className="text-[11px] text-slate-400">{t.domain}</p>
                     <div className="flex items-center space-x-2 mt-1">
-                      <span className="text-[10px] text-slate-500">{t.usersCount} usuários</span>
+                      <span className="text-[10px] text-slate-500">{t.usersCount} {isPt ? 'usuários' : 'users'}</span>
                       <span className="text-[10px] text-slate-300">•</span>
                       <span className="text-[10px] text-emerald-600 font-semibold">
-                        R$ {(t.potentialSavingsYearlyBrl / 1000).toFixed(1)}k econ.
+                        {currencySymbol} {((t.potentialSavingsYearlyBrl * savingsMultiplier) / 1000).toFixed(1)}k {isPt ? 'econ.' : 'sav.'}
                       </span>
                     </div>
                   </div>
@@ -416,18 +442,24 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <span className="text-white">Gemini Security Engine</span>
             </div>
 
-            <h4 className="text-base font-bold mt-3">Análise Preditiva de Risco</h4>
+            <h4 className="text-base font-bold mt-3">
+              {isPt ? 'Análise Preditiva de Risco' : 'Predictive Risk Intelligence'}
+            </h4>
             <p className="text-xs text-slate-300 mt-1 leading-relaxed">
-              Detectamos anomalia de login em FinSec e 110 licenças ociosas na TechCorp. O relatório de conformidade está pronto para exportação.
+              {isPt 
+                ? 'Detectamos anomalia de login em FinSec e 110 licenças ociosas na TechCorp. O relatório de conformidade está pronto para exportação.'
+                : 'Detected login anomaly in FinSec and 110 unassigned licenses in TechCorp. The compliance audit report is ready for export.'}
             </p>
 
             <div className="mt-4 pt-4 border-t border-white/10 flex items-center justify-between">
-              <span className="text-xs text-slate-300">Conformidade LGPD: 92%</span>
+              <span className="text-xs text-slate-300">
+                {isPt ? 'Conformidade LGPD: 92%' : 'GDPR Compliance: 92%'}
+              </span>
               <button
                 onClick={() => setActiveView('ai_insights')}
                 className="text-xs font-bold text-[#0A2540] bg-white hover:bg-slate-100 px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
               >
-                Abrir Relatório IA
+                {isPt ? 'Abrir Relatório IA' : 'Open AI Report'}
               </button>
             </div>
           </div>

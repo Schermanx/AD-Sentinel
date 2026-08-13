@@ -32,7 +32,9 @@ import { BillingView } from './components/BillingView';
 import { TeamView } from './components/TeamView';
 import { DocsTechView } from './components/DocsTechView';
 import { LandingPageView } from './components/LandingPageView';
-import { Menu, CheckCircle2, AlertTriangle, ShieldCheck } from 'lucide-react';
+import { InteractivePushingGuide, GuideTopic } from './components/InteractivePushingGuide';
+import { SubscriptionCheckoutModal } from './components/SubscriptionCheckoutModal';
+import { Menu, CheckCircle2, AlertTriangle, ShieldCheck, Sparkles, CreditCard, HelpCircle } from 'lucide-react';
 
 export function App() {
   const [activeView, setActiveView] = useState<ActiveView>('landing');
@@ -47,7 +49,22 @@ export function App() {
   const [aiReport, setAiReport] = useState<AIReport>(initialAIReports[0]);
   const [alertRules, setAlertRules] = useState<AlertRule[]>(initialAlertRules);
   const [teamMembers, setTeamMembers] = useState<TeamMember[]>(initialTeamMembers);
-  const [currentPlanId, setCurrentPlanId] = useState<string>('plan-pro');
+  const [currentPlanId, setCurrentPlanId] = useState<string>('msp_pro');
+
+  // Subscription & Free Trial State
+  const [subscriptionInfo, setSubscriptionInfo] = useState({
+    status: 'TRIAL',
+    trialDaysLeft: 14,
+    planName: 'Professional MSP Pro',
+    cardRegistered: false,
+    last4: '4242'
+  });
+  const [isSubscriptionModalOpen, setIsSubscriptionModalOpen] = useState(false);
+  const [subscriptionTargetPlanId, setSubscriptionTargetPlanId] = useState('msp_pro');
+
+  // Interactive Pushing Guide State
+  const [isPushingGuideOpen, setIsPushingGuideOpen] = useState(false);
+  const [pushingGuideTopic, setPushingGuideTopic] = useState<GuideTopic>('sync_graph');
 
   const [selectedAlertDetail, setSelectedAlertDetail] = useState<SecurityAlert | null>(null);
   const [isSyncing, setIsSyncing] = useState(false);
@@ -57,6 +74,28 @@ export function App() {
   const showToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3500);
+  };
+
+  const handleOpenPushingGuide = (topic: GuideTopic = 'sync_graph') => {
+    setPushingGuideTopic(topic);
+    setIsPushingGuideOpen(true);
+  };
+
+  const handleOpenSubscriptionModal = (planId?: string) => {
+    if (planId) setSubscriptionTargetPlanId(planId);
+    setIsSubscriptionModalOpen(true);
+  };
+
+  const handleSubscriptionSuccess = (planId: string, subscriptionData: any) => {
+    setCurrentPlanId(planId);
+    setSubscriptionInfo({
+      status: 'ACTIVE_TRIAL',
+      trialDaysLeft: 14,
+      planName: subscriptionData.planName || 'Professional MSP Pro',
+      cardRegistered: true,
+      last4: subscriptionData.cardLast4 || '4242'
+    });
+    showToast('🎉 Cartão validado com sucesso! Teste de 14 dias ativo com R$ 0,00 cobrados hoje.');
   };
 
   // Sync action with Graph API simulation
@@ -364,7 +403,37 @@ export function App() {
         isSyncing={isSyncing}
         onOpenAlerts={() => setActiveView('alerts')}
         onOpenAIInsights={() => setActiveView('ai_insights')}
+        onOpenPushingGuide={() => handleOpenPushingGuide('sync_graph')}
+        onOpenSubscriptionModal={() => handleOpenSubscriptionModal()}
+        trialDaysLeft={subscriptionInfo.trialDaysLeft}
       />
+
+      {/* Free Trial Status Notification Bar */}
+      {!subscriptionInfo.cardRegistered && (
+        <div className="bg-[#0A2540] text-slate-200 border-b border-slate-700 px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center space-x-2">
+            <span className="w-2 h-2 rounded-full bg-[#00D924] animate-pulse shrink-0"></span>
+            <span>
+              <strong>Período de Teste Gratuito de 14 Dias:</strong> Restam <strong>{subscriptionInfo.trialDaysLeft} dias</strong>. Garanta o monitoramento ininterrupto de seus clientes cadastrando seu cartão corporativo (R$ 0,00 cobrados hoje).
+            </span>
+          </div>
+          <div className="flex items-center space-x-3">
+            <button
+              onClick={() => handleOpenPushingGuide('free_trial')}
+              className="text-[#635BFF] hover:underline font-bold text-[11px] cursor-pointer"
+            >
+              Como funciona o teste?
+            </button>
+            <button
+              onClick={() => handleOpenSubscriptionModal()}
+              className="bg-[#635BFF] hover:bg-[#5146f6] text-white px-3 py-1 rounded-lg font-bold text-[11px] shadow-xs transition-all cursor-pointer flex items-center space-x-1"
+            >
+              <CreditCard className="w-3 h-3" />
+              <span>Cadastrar Cartão & Ativar</span>
+            </button>
+          </div>
+        </div>
+      )}
 
       <div className="flex flex-1 overflow-hidden">
         {/* Sidebar */}
@@ -459,6 +528,8 @@ export function App() {
                 setCurrentPlanId(newPlan);
                 showToast('Plano de assinatura atualizado com sucesso!');
               }}
+              onOpenSubscriptionModal={handleOpenSubscriptionModal}
+              subscriptionInfo={subscriptionInfo}
             />
           )}
 
@@ -475,6 +546,23 @@ export function App() {
           )}
         </main>
       </div>
+
+      {/* Interactive Pushing & Azure AD Operations Guide Modal */}
+      <InteractivePushingGuide
+        isOpen={isPushingGuideOpen}
+        onClose={() => setIsPushingGuideOpen(false)}
+        initialTopic={pushingGuideTopic}
+        onOpenSubscriptionModal={handleOpenSubscriptionModal}
+      />
+
+      {/* Subscription & Credit Card 14-Day Free Trial Checkout Modal */}
+      <SubscriptionCheckoutModal
+        isOpen={isSubscriptionModalOpen}
+        onClose={() => setIsSubscriptionModalOpen(false)}
+        plans={subscriptionPlans}
+        currentPlanId={subscriptionTargetPlanId || currentPlanId}
+        onSubscriptionSuccess={handleSubscriptionSuccess}
+      />
     </div>
   );
 }

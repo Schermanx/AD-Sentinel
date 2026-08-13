@@ -25,6 +25,8 @@ import {
 } from 'lucide-react';
 import { ActiveView } from '../types';
 import { InteractiveVideoShowcase } from './InteractiveVideoShowcase';
+import { useLanguage } from '../context/LanguageContext';
+import { LanguageSelector } from './LanguageSelector';
 
 interface LandingPageViewProps {
   onEnterWorkspace: () => void;
@@ -35,9 +37,10 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
   onEnterWorkspace,
   onNavigateToView
 }) => {
+  const { language, t } = useLanguage();
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
-  const keyPillars = [
+  const keyPillars = language === 'pt' ? [
     {
       title: 'SOC & Telemetria de Identidades',
       desc: 'Detecção e resposta automatizada a ataques de força bruta, anomalias de login e bypass de Acesso Condicional via Microsoft Graph API v1.0.',
@@ -56,16 +59,40 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
       icon: Building2,
       tag: 'Gestão Centralizada'
     }
+  ] : [
+    {
+      title: 'Identity SOC & Telemetry',
+      desc: 'Automated detection and response for brute-force attacks, impossible travel anomalies, and Conditional Access bypass via Microsoft Graph API v1.0.',
+      icon: Activity,
+      tag: 'Entra ID SOC'
+    },
+    {
+      title: 'Microsoft 365 License FinOps',
+      desc: 'Continuous auditing of unassigned E3/E5 plans and dormant accounts, generating average savings of $34,800/yr per managed client tenant.',
+      icon: DollarSign,
+      tag: 'Cost Optimization'
+    },
+    {
+      title: 'MSP Multi-Tenant Architecture',
+      desc: 'Unified multi-client management with strict RBAC segregation, health scores, and consolidated executive reporting.',
+      icon: Building2,
+      tag: 'Centralized Ops'
+    }
   ];
 
-  const complianceStandards = [
+  const complianceStandards = language === 'pt' ? [
     { name: 'CIS Microsoft 365 Benchmark', score: '87%', status: 'Nível 1 & 2 Auditados' },
     { name: 'LGPD (Lei 13.709/2018)', score: '94%', status: 'Proteção de Identidade e Logs' },
     { name: 'ISO/IEC 27001:2022', score: '91%', status: 'Controle de Acesso A.9' },
     { name: 'SOC 2 Type II Compliance', score: '90%', status: 'Trilhas de Auditoria Imutáveis' }
+  ] : [
+    { name: 'CIS Microsoft 365 Benchmark', score: '87%', status: 'Level 1 & 2 Audited' },
+    { name: 'GDPR / Privacy Shield Compliant', score: '94%', status: 'Identity Logs Protection' },
+    { name: 'ISO/IEC 27001:2022', score: '91%', status: 'Access Control A.9' },
+    { name: 'SOC 2 Type II Compliance', score: '90%', status: 'Immutable Audit Trails' }
   ];
 
-  const faqs = [
+  const faqs = language === 'pt' ? [
     {
       q: 'Como o AD Sentinel se conecta aos locatários Microsoft 365 dos clientes?',
       a: 'A conexão é estabelecida utilizando registros de aplicativo delegados (Azure App Registrations) com escopos estritos de privilégio mínimo via Microsoft Graph API. Nenhuma senha de usuário ou credencial permanente é armazenada em texto plano.'
@@ -82,6 +109,23 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
       q: 'Onde o AD Sentinel está hospedado e como os dados são protegidos?',
       a: 'A aplicação web é executada na infraestrutura Netlify Edge, integrada ao banco de dados PostgreSQL no Supabase (região sa-east-1, São Paulo), com políticas estritas de Row Level Security (RLS) e criptografia TLS 1.3.'
     }
+  ] : [
+    {
+      q: 'How does AD Sentinel connect to client Microsoft 365 tenants?',
+      a: 'The connection is established using delegated Azure App Registrations with strict least-privilege scopes via Microsoft Graph API. No user passwords or permanent master credentials are ever stored in plain text.'
+    },
+    {
+      q: 'What is the main advantage over the native Microsoft Entra admin center?',
+      a: 'The native portal requires constant switching between disparate client consoles. AD Sentinel unifies multi-tenant visibility, correlates identity incidents directly with license FinOps, and executes one-click automated response playbooks.'
+    },
+    {
+      q: 'How does license cost savings calculation work?',
+      a: 'The FinOps engine evaluates interactive and non-interactive sign-in timestamps and matches them against assigned license SKUs (such as M365 E5, E3, or Business Premium). Accounts inactive for >60 days are flagged for immediate de-provisioning.'
+    },
+    {
+      q: 'Where is AD Sentinel hosted and how is customer data protected?',
+      a: 'The web app runs on high-performance Edge infrastructure, integrated with isolated PostgreSQL databases featuring strict Row Level Security (RLS) and end-to-end TLS 1.3 encryption.'
+    }
   ];
 
   return (
@@ -95,23 +139,26 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
             </div>
             <div>
               <span className="font-extrabold text-white text-lg tracking-tight">AD Sentinel</span>
-              <span className="text-[10px] text-[#635BFF] font-mono tracking-widest uppercase block font-bold">Enterprise Master</span>
+              <span className="text-[10px] text-[#635BFF] font-mono tracking-widest uppercase block font-bold">{t.brandSub}</span>
             </div>
           </div>
 
           <nav className="hidden md:flex items-center space-x-8 text-sm text-slate-300 font-medium">
-            <a href="#showcase" className="hover:text-white transition-colors">Vídeo & Apresentação</a>
-            <a href="#pilares" className="hover:text-white transition-colors">Capacidades</a>
-            <a href="#conformidade" className="hover:text-white transition-colors">Conformidade</a>
-            <a href="#faq" className="hover:text-white transition-colors">Perguntas Frequentes</a>
+            <a href="#showcase" className="hover:text-white transition-colors">{t.presentationVideo}</a>
+            <a href="#pilares" className="hover:text-white transition-colors">{t.features}</a>
+            <a href="#conformidade" className="hover:text-white transition-colors">{t.compliance}</a>
+            <a href="#faq" className="hover:text-white transition-colors">{t.faq}</a>
           </nav>
 
+          {/* Action Header & Language Selector */}
           <div className="flex items-center space-x-3">
+            <LanguageSelector variant="glass" />
+            
             <button
               onClick={onEnterWorkspace}
               className="px-5 py-2.5 bg-[#635BFF] hover:bg-[#5146f6] text-white text-sm font-bold rounded-xl shadow-md transition-all flex items-center space-x-2 cursor-pointer"
             >
-              <span>Acessar Área de Trabalho</span>
+              <span>{t.accessWorkspace}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -124,32 +171,34 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
           <div className="text-center max-w-3xl mx-auto space-y-6">
             <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-[#0A192F] border border-slate-700 text-slate-300 text-xs font-mono">
               <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span>Plataforma Unificada MSP • Microsoft Graph API & Entra ID</span>
+              <span>{t.heroBadge}</span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
-              Monitoramento Inteligente & Governança FinOps M365
+              {t.heroTitle1} <br className="hidden sm:inline" />{t.heroTitle2}
             </h1>
 
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-              Central de comando especializada para MSPs e gestores de TI: blindagem contra ataques de identidade, auditoria de Acesso Condicional e corte de custos com licenças ociosas.
+              {t.heroDesc}
             </p>
 
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <button
-                onClick={onEnterWorkspace}
-                className="w-full sm:w-auto px-8 py-4 bg-[#635BFF] hover:bg-[#5146f6] text-white font-bold rounded-xl shadow-lg transition-all flex items-center justify-center space-x-3 cursor-pointer text-base"
-              >
-                <span>Acessar Área de Trabalho</span>
-                <ArrowRight className="w-5 h-5" />
-              </button>
+              <div className="flex items-center gap-2 w-full sm:w-auto">
+                <button
+                  onClick={onEnterWorkspace}
+                  className="w-full sm:w-auto px-8 py-4 bg-[#635BFF] hover:bg-[#5146f6] text-white font-bold rounded-xl shadow-lg transition-all flex items-center justify-center space-x-3 cursor-pointer text-base"
+                >
+                  <span>{t.enterWorkspaceNow}</span>
+                  <ArrowRight className="w-5 h-5" />
+                </button>
+              </div>
 
               <button
                 onClick={() => onNavigateToView('docs_tech')}
                 className="w-full sm:w-auto px-6 py-4 bg-[#0A192F] hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold rounded-xl transition-all flex items-center justify-center space-x-2 cursor-pointer text-base"
               >
                 <FileText className="w-5 h-5 text-slate-400" />
-                <span>Documentação Técnica & API</span>
+                <span>{t.viewTechnicalDocs}</span>
               </button>
             </div>
           </div>
@@ -162,14 +211,14 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <span className="text-xs font-mono uppercase tracking-widest text-[#635BFF] font-bold">
-                Apresentação & Roteiro Interativo
+                {t.showcaseBadge}
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
-                Conheça o AD Sentinel em Ação
+                {t.showcaseHeading}
               </h2>
             </div>
             <p className="text-xs text-slate-400 max-w-md">
-              Apresentação estruturada em 6 cenas cobrindo detecção de ameaças, otimização de despesas e resposta automatizada a incidentes.
+              {t.showcaseDesc}
             </p>
           </div>
 
@@ -183,10 +232,10 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-xs font-mono uppercase tracking-widest text-[#635BFF] font-bold">
-              Estrutura da Plataforma
+              {t.pillarsTitle}
             </span>
-            <h2 className="text-3xl font-extrabold text-white mt-2">Construído para Provedores de Serviços Gerenciados</h2>
-            <p className="text-sm text-slate-400 mt-2">Visibilidade em tempo real para múltiplos locatários sem alternar de sessão.</p>
+            <h2 className="text-3xl font-extrabold text-white mt-2">{t.pillarsHeading}</h2>
+            <p className="text-sm text-slate-400 mt-2">{t.pillarsDesc}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -210,9 +259,9 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
 
                   <button
                     onClick={onEnterWorkspace}
-                    className="text-xs font-bold text-slate-300 hover:text-white flex items-center space-x-1.5 transition-colors pt-4 border-t border-slate-800"
+                    className="text-xs font-bold text-slate-300 hover:text-white flex items-center space-x-1.5 transition-colors pt-4 border-t border-slate-800 cursor-pointer"
                   >
-                    <span>Ver no Painel</span>
+                    <span>{t.viewInPanel}</span>
                     <ChevronRight className="w-4 h-4 text-[#635BFF]" />
                   </button>
                 </div>
@@ -228,13 +277,13 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold">
-                Conformidade & Frameworks
+                {t.complianceBadge}
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
-                Auditorias Contínuas para Auditorias Externas
+                {t.complianceHeading}
               </h2>
               <p className="text-sm text-slate-300 leading-relaxed">
-                Scorecards automatizados e relatórios prontos para emissão executiva com base nos padrões regulatórios mais rigorosos do mercado.
+                {t.complianceDesc}
               </p>
 
               <div className="space-y-3 pt-2">
@@ -258,23 +307,23 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
                   <Lock className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white">Playbooks de Resposta Zero Trust</h4>
-                  <p className="text-xs text-slate-400">Mitigação de incidentes em tempo real</p>
+                  <h4 className="text-sm font-bold text-white">{t.zeroTrustPlaybooks}</h4>
+                  <p className="text-xs text-slate-400">{t.realtimeMitigation}</p>
                 </div>
               </div>
 
               <div className="space-y-2 text-xs text-slate-300">
                 <div className="p-3 bg-[#000F22] rounded-xl border border-slate-800 flex items-center space-x-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Revogação imediata de tokens OAuth e sessões ativas</span>
+                  <span>{t.playbookTokenRevoke}</span>
                 </div>
                 <div className="p-3 bg-[#000F22] rounded-xl border border-slate-800 flex items-center space-x-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Bloqueio automático de endereços IP suspeitos no firewall</span>
+                  <span>{t.playbookIpBlock}</span>
                 </div>
                 <div className="p-3 bg-[#000F22] rounded-xl border border-slate-800 flex items-center space-x-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Imposição de redefinição de credenciais via MFA FIDO2</span>
+                  <span>{t.playbookMfaReset}</span>
                 </div>
               </div>
 
@@ -282,7 +331,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
                 onClick={onEnterWorkspace}
                 className="w-full py-3 bg-[#635BFF] hover:bg-[#5146f6] text-white rounded-xl text-xs font-bold transition-all text-center cursor-pointer"
               >
-                Testar Playbooks no Painel
+                {t.testPlaybooksInPanel}
               </button>
             </div>
           </div>
@@ -293,8 +342,8 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
       <section id="faq" className="py-20 border-b border-slate-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#635BFF] font-bold">FAQ</span>
-            <h2 className="text-3xl font-extrabold text-white mt-2">Dúvidas Frequentes</h2>
+            <span className="text-xs font-mono uppercase tracking-widest text-[#635BFF] font-bold">{t.faqBadge}</span>
+            <h2 className="text-3xl font-extrabold text-white mt-2">{t.faqHeading}</h2>
           </div>
 
           <div className="space-y-4">
@@ -323,27 +372,29 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
       <footer className="py-14 bg-[#000B1A]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-            Pronto para gerenciar seus locatários Microsoft 365?
+            {t.readyToControl}
           </h2>
           <p className="text-xs text-slate-400 max-w-lg mx-auto">
-            Acesse a área de trabalho do AD Sentinel Master para monitoramento de identidades e auditoria FinOps.
+            {t.readyToControlDesc}
           </p>
-          <div>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <LanguageSelector variant="glass" />
             <button
               onClick={onEnterWorkspace}
               className="px-8 py-3.5 bg-[#635BFF] hover:bg-[#5146f6] text-white font-bold rounded-xl shadow-lg transition-all inline-flex items-center space-x-2 text-sm cursor-pointer"
             >
-              <span>Acessar Área de Trabalho</span>
+              <span>{t.accessWorkspace}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
 
           <div className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
-            <p>© 2026 AD Sentinel Master • Schermanx (contatoschermann@gmail.com)</p>
-            <p>Produção Netlify Edge (adsentinel.netlify.app) & Supabase PostgreSQL</p>
+            <p>{t.footerRights}</p>
+            <p>{t.footerEdge}</p>
           </div>
         </div>
       </footer>
     </div>
   );
 };
+

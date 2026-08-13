@@ -16,6 +16,7 @@ import {
   Globe
 } from 'lucide-react';
 import { ActiveView, SecurityAlert } from '../types';
+import { useLanguage } from '../context/LanguageContext';
 
 interface SidebarProps {
   activeView: ActiveView;
@@ -32,70 +33,71 @@ export const Sidebar: React.FC<SidebarProps> = ({
   isMobileOpen,
   setIsMobileOpen
 }) => {
+  const { language, t } = useLanguage();
   const openAlertsCount = alerts.filter(a => a.status !== 'RESOLVED').length;
 
   const navItems = [
     {
       id: 'landing' as ActiveView,
-      label: 'Página Institucional (Landing)',
+      label: t.navInstitutional,
       icon: Globe,
       badge: 'Home',
       badgeColor: 'bg-indigo-100 text-indigo-700',
     },
     {
       id: 'dashboard' as ActiveView,
-      label: 'Visão Geral (Painel)',
+      label: t.navDashboard,
       icon: LayoutDashboard,
       badge: null,
     },
     {
       id: 'alerts' as ActiveView,
-      label: 'Central de Alertas',
+      label: t.navAlertCenter,
       icon: AlertOctagon,
       badge: openAlertsCount > 0 ? openAlertsCount : null,
       badgeColor: 'bg-[#DF1B41] text-white',
     },
     {
       id: 'audit_logs' as ActiveView,
-      label: 'Logs de Auditoria',
+      label: t.navAuditLogs,
       icon: FileText,
       badge: 'Live',
       badgeColor: 'bg-emerald-100 text-emerald-700',
     },
     {
       id: 'msp_tenants' as ActiveView,
-      label: 'Painel MSP Locatários',
+      label: t.navMspTenants,
       icon: Building,
       badge: null,
     },
     {
       id: 'ai_insights' as ActiveView,
-      label: 'IA Insights & Relatórios',
+      label: t.navAiInsights,
       icon: Sparkles,
       badge: 'Gemini',
       badgeColor: 'bg-[#635BFF]/10 text-[#635BFF]',
     },
     {
       id: 'onboarding' as ActiveView,
-      label: 'Conexão Azure & Regras',
+      label: t.navAzureRules,
       icon: KeyRound,
       badge: null,
     },
     {
       id: 'billing' as ActiveView,
-      label: 'Planos & Faturamento',
+      label: t.navBilling,
       icon: CreditCard,
       badge: null,
     },
     {
       id: 'team' as ActiveView,
-      label: 'Equipe & Permissões',
+      label: t.navTeam,
       icon: Users,
       badge: null,
     },
     {
       id: 'docs_tech' as ActiveView,
-      label: 'Cartilha & Guia Técnico',
+      label: t.navDocsTech,
       icon: BookOpen,
       badge: null,
     },
@@ -129,7 +131,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   AD Sentinel
                 </h1>
                 <p className="text-[10px] text-slate-400 font-mono tracking-wider uppercase">
-                  Enterprise Master
+                  {t.brandSub}
                 </p>
               </div>
             </div>
@@ -138,7 +140,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {/* Navigation Menu */}
           <div className="p-3">
             <div className="px-3 py-2 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-              Menu Principal
+              {language === 'pt' ? 'Menu Principal' : 'Main Navigation'}
             </div>
 
             <nav className="space-y-1">
@@ -185,12 +187,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span className="text-[11px] font-bold text-slate-200">SOC Motor Ativo</span>
+                <span className="text-[11px] font-bold text-slate-200">
+                  {language === 'pt' ? 'SOC Motor Ativo' : 'SOC Engine Active'}
+                </span>
               </div>
               <span className="text-[10px] text-slate-400 font-mono">v2.4.0</span>
             </div>
             <p className="text-[11px] text-slate-400 mt-1 leading-snug">
-              Monitorando 5 Locatários M365 • Graph API v1.0
+              {language === 'pt' ? 'Monitorando 5 Locatários M365 • Graph API v1.0' : 'Monitoring 5 M365 Tenants • Graph API v1.0'}
             </p>
           </div>
 
@@ -203,3 +207,4 @@ export const Sidebar: React.FC<SidebarProps> = ({
     </>
   );
 };
+

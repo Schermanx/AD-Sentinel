@@ -20,13 +20,16 @@ import {
   Flame
 } from 'lucide-react';
 import { CyberSecurityCoreCanvas } from './CyberSecurityCoreCanvas';
+import { useLanguage } from '../context/LanguageContext';
 
 interface Scene {
   id: number;
   timeRange: string;
   duration: number; // in seconds
-  title: string;
-  voiceover: string;
+  titlePt: string;
+  titleEn: string;
+  voiceoverPt: string;
+  voiceoverEn: string;
   type: 'alert' | 'solution' | 'finops' | 'response' | 'ai' | 'cta';
 }
 
@@ -35,56 +38,68 @@ const SCENES: Scene[] = [
     id: 1,
     timeRange: '0:00 - 0:05',
     duration: 5,
-    title: 'Cena 1: O Desafio',
-    voiceover: 'Gerenciar múltiplas identidades no Active Directory e proteger o Microsoft 365 é um desafio constante para qualquer MSP.',
+    titlePt: 'Cena 1: O Desafio',
+    titleEn: 'Scene 1: The Challenge',
+    voiceoverPt: 'Gerenciar múltiplas identidades no Active Directory e proteger o Microsoft 365 é um desafio constante para qualquer MSP.',
+    voiceoverEn: 'Managing multiple identities across Active Directory and securing Microsoft 365 is a constant challenge for modern MSPs.',
     type: 'alert'
   },
   {
     id: 2,
     timeRange: '0:05 - 0:12',
     duration: 7,
-    title: 'Cena 2: A Solução - AD Sentinel',
-    voiceover: 'Apresentamos o AD Sentinel. A central de comando definitiva para monitoramento de identidades e políticas de acesso em tempo real.',
+    titlePt: 'Cena 2: A Solução - AD Sentinel',
+    titleEn: 'Scene 2: The Solution - AD Sentinel',
+    voiceoverPt: 'Apresentamos o AD Sentinel. A central de comando definitiva para monitoramento de identidades e políticas de acesso em tempo real.',
+    voiceoverEn: 'Introducing AD Sentinel. The definitive command center for real-time identity monitoring and access security enforcement.',
     type: 'solution'
   },
   {
     id: 3,
     timeRange: '0:12 - 0:18',
     duration: 6,
-    title: 'Cena 3: FinOps & Economia M365',
-    voiceover: 'Identifique licenças E3 e E5 ociosas em segundos e reduza custos operacionais em até 30% em todos os seus locatários.',
+    titlePt: 'Cena 3: FinOps & Economia M365',
+    titleEn: 'Scene 3: FinOps & M365 Savings',
+    voiceoverPt: 'Identifique licenças E3 e E5 ociosas em segundos e reduza custos operacionais em até 30% em todos os seus locatários.',
+    voiceoverEn: 'Identify unused E3 and E5 licenses in seconds and slash operational licensing costs by up to 30% across all tenants.',
     type: 'finops'
   },
   {
     id: 4,
     timeRange: '0:18 - 0:24',
     duration: 6,
-    title: 'Cena 4: Resposta a Incidentes Zero Trust',
-    voiceover: 'Bloqueie ataques de força bruta, revogue tokens comprometidos e aplique Acesso Condicional com um único clique.',
+    titlePt: 'Cena 4: Resposta a Incidentes Zero Trust',
+    titleEn: 'Scene 4: Zero Trust Incident Response',
+    voiceoverPt: 'Bloqueie ataques de força bruta, revogue tokens comprometidos e aplique Acesso Condicional com um único clique.',
+    voiceoverEn: 'Block brute-force attacks, revoke compromised OAuth tokens, and enforce Conditional Access with a single click.',
     type: 'response'
   },
   {
     id: 5,
     timeRange: '0:24 - 0:30',
     duration: 6,
-    title: 'Cena 5: Auditoria com Inteligência Artificial',
-    voiceover: 'Gere relatórios executivos com mapeamento automático de conformidade CIS M365, ISO 27001 e LGPD orientados por IA.',
+    titlePt: 'Cena 5: Auditoria com Inteligência Artificial',
+    titleEn: 'Scene 5: AI-Powered Auditing',
+    voiceoverPt: 'Gere relatórios executivos com mapeamento automático de conformidade CIS M365, ISO 27001 e LGPD orientados por IA.',
+    voiceoverEn: 'Generate executive audit reports with automated AI mapping for CIS M365, ISO 27001, and GDPR/LGPD compliance.',
     type: 'ai'
   },
   {
     id: 6,
     timeRange: '0:30 - 0:35',
     duration: 5,
-    title: 'Cena 6: Chamada para Ação',
-    voiceover: 'Proteja seu ambiente hoje. Não espere o incidente acontecer. Assuma o controle total.',
+    titlePt: 'Cena 6: Chamada para Ação',
+    titleEn: 'Scene 6: Call to Action',
+    voiceoverPt: 'Proteja seu ambiente hoje. Não espere o incidente acontecer. Assuma o controle total.',
+    voiceoverEn: 'Secure your environment today. Don’t wait for an incident. Take full operational control now.',
     type: 'cta'
   }
 ];
 
 export const InteractiveVideoShowcase: React.FC<{ onEnterWorkspace: () => void }> = ({ onEnterWorkspace }) => {
+  const { language } = useLanguage();
   const [currentSceneIndex, setCurrentSceneIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(false);
   const [progress, setProgress] = useState(0);
   const [customVideoUrl, setCustomVideoUrl] = useState<string | null>(null);
   const [isEditingVideoUrl, setIsEditingVideoUrl] = useState(false);
@@ -96,7 +111,7 @@ export const InteractiveVideoShowcase: React.FC<{ onEnterWorkspace: () => void }
   useEffect(() => {
     if (!isPlaying || customVideoUrl) return;
 
-    const intervalTime = 100; // updates every 100ms
+    const intervalTime = 100;
     const step = (100 / (currentScene.duration * 10));
 
     const timer = setInterval(() => {
@@ -128,6 +143,9 @@ export const InteractiveVideoShowcase: React.FC<{ onEnterWorkspace: () => void }
     setIsPlaying(true);
   };
 
+  const sceneTitle = language === 'pt' ? currentScene.titlePt : currentScene.titleEn;
+  const sceneVoiceover = language === 'pt' ? currentScene.voiceoverPt : currentScene.voiceoverEn;
+
   return (
     <div className="bg-[#051329] rounded-3xl border border-slate-700/80 shadow-2xl overflow-hidden">
       {/* Video Player Header */}
@@ -136,10 +154,12 @@ export const InteractiveVideoShowcase: React.FC<{ onEnterWorkspace: () => void }
           <div className="w-3 h-3 rounded-full bg-red-500 animate-pulse"></div>
           <div>
             <h3 className="text-sm font-bold text-white tracking-wide">
-              {customVideoUrl ? 'Vídeo Apresentativo (Stitch Import)' : 'Showcase Interativo: Roteiro AD Sentinel MSP'}
+              {customVideoUrl 
+                ? (language === 'pt' ? 'Vídeo Apresentativo (Stitch Import)' : 'Showcase Video (Stitch Import)')
+                : (language === 'pt' ? 'Showcase Interativo: Roteiro AD Sentinel MSP' : 'Interactive Showcase: AD Sentinel MSP Walkthrough')}
             </h3>
             <p className="text-[11px] text-slate-400 font-mono">
-              {customVideoUrl ? 'Mídia Externa Conectada' : `${currentScene.title} • ${currentScene.timeRange}`}
+              {customVideoUrl ? (language === 'pt' ? 'Mídia Externa Conectada' : 'External Media Connected') : `${sceneTitle} • ${currentScene.timeRange}`}
             </p>
           </div>
         </div>
@@ -150,7 +170,7 @@ export const InteractiveVideoShowcase: React.FC<{ onEnterWorkspace: () => void }
             className="px-3 py-1.5 bg-slate-800/90 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition-colors cursor-pointer border border-slate-700"
           >
             <LinkIcon className="w-3.5 h-3.5 text-[#635BFF]" />
-            <span>{customVideoUrl ? 'Trocar Vídeo do Stitch' : 'Importar Vídeo do Stitch'}</span>
+            <span>{customVideoUrl ? (language === 'pt' ? 'Trocar Vídeo do Stitch' : 'Change Stitch Video') : (language === 'pt' ? 'Importar Vídeo do Stitch' : 'Import Stitch Video')}</span>
           </button>
         </div>
       </div>
@@ -160,7 +180,7 @@ export const InteractiveVideoShowcase: React.FC<{ onEnterWorkspace: () => void }
         <div className="p-4 bg-[#0A1E38] border-b border-slate-800 flex flex-col sm:flex-row items-center gap-3">
           <input
             type="text"
-            placeholder="Cole o link do vídeo exportado (ex: https://.../video.mp4 ou YouTube)"
+            placeholder={language === 'pt' ? 'Cole o link do vídeo exportado (ex: https://.../video.mp4 ou YouTube)' : 'Paste export video link (e.g., https://.../video.mp4 or YouTube)'}
             value={tempUrl}
             onChange={(e) => setTempUrl(e.target.value)}
             className="flex-1 w-full bg-[#000F22] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#635BFF]"
@@ -175,7 +195,7 @@ export const InteractiveVideoShowcase: React.FC<{ onEnterWorkspace: () => void }
               }}
               className="px-4 py-2 bg-[#635BFF] hover:bg-[#5146f6] text-white rounded-xl text-xs font-bold transition-all cursor-pointer w-full sm:w-auto"
             >
-              Aplicar Vídeo
+              {language === 'pt' ? 'Aplicar Vídeo' : 'Apply Video'}
             </button>
             {customVideoUrl && (
               <button
@@ -186,7 +206,7 @@ export const InteractiveVideoShowcase: React.FC<{ onEnterWorkspace: () => void }
                 }}
                 className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-medium cursor-pointer"
               >
-                Voltar ao Showcase Interativo
+                {language === 'pt' ? 'Voltar ao Showcase Interativo' : 'Back to Interactive Showcase'}
               </button>
             )}
           </div>
@@ -229,14 +249,14 @@ export const InteractiveVideoShowcase: React.FC<{ onEnterWorkspace: () => void }
                     <ShieldAlert className="w-8 h-8 animate-pulse" />
                   </div>
                   <h4 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                    Sua infraestrutura Microsoft 365 está realmente segura?
+                    {language === 'pt' ? 'Sua infraestrutura Microsoft 365 está realmente segura?' : 'Is your Microsoft 365 infrastructure genuinely secure?'}
                   </h4>
                   <div className="p-4 bg-rose-950/40 rounded-2xl border border-rose-800/60 max-w-xl mx-auto text-left text-xs font-mono text-rose-200 space-y-1">
                     <div className="flex items-center space-x-2 font-bold text-rose-400">
                       <Flame className="w-4 h-4" />
-                      <span>Alerta Crítico: 148 Tentativas de Força Bruta Detectadas</span>
+                      <span>{language === 'pt' ? 'Alerta Crítico: 148 Tentativas de Força Bruta Detectadas' : 'Critical Alert: 148 Brute Force Attempts Detected'}</span>
                     </div>
-                    <p className="text-slate-300">Alvo: admin.sec@finsec.onmicrosoft.com (Global Admin)</p>
+                    <p className="text-slate-300">{language === 'pt' ? 'Alvo: admin.sec@finsec.onmicrosoft.com (Global Admin)' : 'Target: admin.sec@finsec.onmicrosoft.com (Global Admin)'}</p>
                   </div>
                 </div>
               )}
@@ -247,10 +267,12 @@ export const InteractiveVideoShowcase: React.FC<{ onEnterWorkspace: () => void }
                     <ShieldCheck className="w-8 h-8 text-[#635BFF]" />
                   </div>
                   <h4 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                    AD Sentinel Master: A Central de Comando Definitiva
+                    AD Sentinel: {language === 'pt' ? 'A Central de Comando Definitiva' : 'The Definitive Command Center'}
                   </h4>
                   <p className="text-sm text-slate-300 max-w-lg mx-auto">
-                    Visibilidade unificada multi-tenant, integração nativa via Microsoft Graph API v1.0 e telemetria contínua de identidades.
+                    {language === 'pt' 
+                      ? 'Visibilidade unificada multi-tenant, integração nativa via Microsoft Graph API v1.0 e telemetria contínua de identidades.'
+                      : 'Unified multi-tenant visibility, native Microsoft Graph API v1.0 integration, and continuous identity telemetry.'}
                   </p>
                 </div>
               )}
@@ -261,12 +283,18 @@ export const InteractiveVideoShowcase: React.FC<{ onEnterWorkspace: () => void }
                     <DollarSign className="w-8 h-8" />
                   </div>
                   <h4 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                    FinOps & Otimizador de Licenças M365
+                    {language === 'pt' ? 'FinOps & Otimizador de Licenças M365' : 'FinOps & M365 License Optimizer'}
                   </h4>
                   <div className="p-4 bg-emerald-950/40 rounded-2xl border border-emerald-800/60 max-w-md mx-auto text-center space-y-1">
-                    <span className="text-xs text-slate-400 font-medium">Economia Detectada em Tempo Real:</span>
-                    <div className="text-3xl font-extrabold text-emerald-400">R$ 166.500 / ano</div>
-                    <span className="text-[11px] text-slate-300">360 licenças ociosas identificadas para desatribuição imediata</span>
+                    <span className="text-xs text-slate-400 font-medium">
+                      {language === 'pt' ? 'Economia Detectada em Tempo Real:' : 'Real-Time Detected Savings:'}
+                    </span>
+                    <div className="text-3xl font-extrabold text-emerald-400">
+                      {language === 'pt' ? 'R$ 166.500 / ano' : '$34,500 / year'}
+                    </div>
+                    <span className="text-[11px] text-slate-300">
+                      {language === 'pt' ? '360 licenças ociosas identificadas para desatribuição imediata' : '360 unused licenses identified for immediate deallocation'}
+                    </span>
                   </div>
                 </div>
               )}
@@ -277,17 +305,17 @@ export const InteractiveVideoShowcase: React.FC<{ onEnterWorkspace: () => void }
                     <Lock className="w-8 h-8" />
                   </div>
                   <h4 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                    Resposta a Incidentes Zero Trust em 1 Clique
+                    {language === 'pt' ? 'Resposta a Incidentes Zero Trust em 1 Clique' : '1-Click Zero Trust Incident Response'}
                   </h4>
                   <div className="flex flex-wrap items-center justify-center gap-3 pt-2 text-xs">
                     <span className="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-200">
-                      ✓ Revogação de Tokens OAuth
+                      ✓ {language === 'pt' ? 'Revogação de Tokens OAuth' : 'OAuth Token Revocation'}
                     </span>
                     <span className="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-200">
-                      ✓ Bloqueio de IP Malicioso
+                      ✓ {language === 'pt' ? 'Bloqueio de IP Malicioso' : 'Malicious IP Blocking'}
                     </span>
                     <span className="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-200">
-                      ✓ Forçar Reset com MFA FIDO2
+                      ✓ {language === 'pt' ? 'Forçar Reset com MFA FIDO2' : 'Force Reset with FIDO2 MFA'}
                     </span>
                   </div>
                 </div>
@@ -299,10 +327,12 @@ export const InteractiveVideoShowcase: React.FC<{ onEnterWorkspace: () => void }
                     <Sparkles className="w-8 h-8" />
                   </div>
                   <h4 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                    Auditorias & Relatórios com Inteligência Artificial
+                    {language === 'pt' ? 'Auditorias & Relatórios com Inteligência Artificial' : 'AI-Powered Audits & Compliance Reports'}
                   </h4>
                   <p className="text-xs text-slate-300 max-w-lg mx-auto">
-                    Análise heurística instantânea de postura de segurança, mapeamento de conformidade com ISO 27001, LGPD e CIS Benchmark Microsoft 365.
+                    {language === 'pt'
+                      ? 'Análise heurística instantânea de postura de segurança, mapeamento de conformidade com ISO 27001, LGPD e CIS Benchmark Microsoft 365.'
+                      : 'Instant heuristic security posture analysis, automated mapping to ISO 27001, GDPR, and CIS Benchmark for Microsoft 365.'}
                   </p>
                 </div>
               )}
@@ -313,17 +343,17 @@ export const InteractiveVideoShowcase: React.FC<{ onEnterWorkspace: () => void }
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
                   <h4 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-                    Proteja seu ambiente hoje.
+                    {language === 'pt' ? 'Proteja seu ambiente hoje.' : 'Protect your enterprise today.'}
                   </h4>
                   <p className="text-sm text-slate-300 max-w-md mx-auto">
-                    Não espere o incidente acontecer. Assuma o controle total de todos os seus locatários agora.
+                    {language === 'pt' ? 'Não espere o incidente acontecer. Assuma o controle total de todos os seus locatários agora.' : 'Do not wait for security breaches to occur. Take full operational control now.'}
                   </p>
                   <div>
                     <button
                       onClick={onEnterWorkspace}
                       className="px-8 py-3.5 bg-linear-to-r from-[#635BFF] to-[#4A3EE6] hover:from-[#5146f6] hover:to-[#3e32df] text-white font-bold rounded-xl shadow-xl shadow-[#635BFF]/30 transition-all inline-flex items-center space-x-2 text-sm cursor-pointer"
                     >
-                      <span>Acessar Área de Trabalho Agora</span>
+                      <span>{language === 'pt' ? 'Acessar Área de Trabalho Agora' : 'Access Workspace Now'}</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
@@ -335,10 +365,10 @@ export const InteractiveVideoShowcase: React.FC<{ onEnterWorkspace: () => void }
             <div className="relative z-10 p-4 sm:p-5 bg-[#000B1A]/95 border-t border-slate-800 text-center">
               <div className="flex items-center justify-center space-x-2 text-[11px] text-[#635BFF] font-mono font-bold uppercase mb-1">
                 <Volume2 className="w-3.5 h-3.5" />
-                <span>Locução do Roteiro (Stitch Audio Track)</span>
+                <span>{language === 'pt' ? 'Locução do Roteiro (Stitch Audio Track)' : 'Audio Script Track (Stitch Voiceover)'}</span>
               </div>
               <p className="text-xs sm:text-sm text-slate-200 font-medium max-w-2xl mx-auto italic">
-                &ldquo;{currentScene.voiceover}&rdquo;
+                &ldquo;{sceneVoiceover}&rdquo;
               </p>
             </div>
           </>
@@ -360,14 +390,14 @@ export const InteractiveVideoShowcase: React.FC<{ onEnterWorkspace: () => void }
             <button
               onClick={() => setIsPlaying(!isPlaying)}
               className="w-9 h-9 rounded-xl bg-[#635BFF] hover:bg-[#5146f6] text-white flex items-center justify-center transition-all cursor-pointer shadow-md"
-              title={isPlaying ? 'Pausar' : 'Reproduzir'}
+              title={isPlaying ? (language === 'pt' ? 'Pausar' : 'Pause') : (language === 'pt' ? 'Reproduzir' : 'Play')}
             >
               {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
             </button>
             <button
               onClick={handleReset}
               className="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition-all cursor-pointer border border-slate-700"
-              title="Reiniciar Showcase"
+              title={language === 'pt' ? 'Reiniciar Showcase' : 'Restart Showcase'}
             >
               <RotateCcw className="w-4 h-4" />
             </button>
@@ -385,7 +415,7 @@ export const InteractiveVideoShowcase: React.FC<{ onEnterWorkspace: () => void }
                     : 'bg-slate-800/80 text-slate-400 hover:text-slate-200 hover:bg-slate-800'
                 }`}
               >
-                {scene.title.split(':')[0]}
+                {language === 'pt' ? scene.titlePt.split(':')[0] : scene.titleEn.split(':')[0]}
               </button>
             ))}
           </div>

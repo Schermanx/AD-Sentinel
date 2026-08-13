@@ -16,6 +16,7 @@ import {
   Sliders
 } from 'lucide-react';
 import { Tenant } from '../types';
+import { useLanguage } from '../context/LanguageContext';
 
 interface MspTenantsViewProps {
   tenants: Tenant[];
@@ -30,6 +31,11 @@ export const MspTenantsView: React.FC<MspTenantsViewProps> = ({
   onSelectTenant,
   onSyncTenant
 }) => {
+  const { language } = useLanguage();
+  const isPt = language === 'pt';
+  const currencySymbol = isPt ? 'R$' : '$';
+  const savingsMultiplier = isPt ? 1 : 0.2;
+
   const [showAddModal, setShowAddModal] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   
@@ -62,8 +68,8 @@ export const MspTenantsView: React.FC<MspTenantsViewProps> = ({
       healthScore: 88,
       status: 'healthy',
       mfaEnforcementPct: 90,
-      lastSync: 'Agora',
-      region: 'Brazil South (São Paulo)',
+      lastSync: isPt ? 'Agora' : 'Just now',
+      region: isPt ? 'Brazil South (São Paulo)' : 'US East (Virginia)',
       securityIncidents24h: 0
     });
 
@@ -85,10 +91,12 @@ export const MspTenantsView: React.FC<MspTenantsViewProps> = ({
             </span>
           </div>
           <h2 className="text-2xl font-bold text-[#0A2540] mt-1 tracking-tight">
-            Gerenciamento de Locatários Clientes
+            {isPt ? 'Gerenciamento de Locatários Clientes' : 'Customer Tenant Management'}
           </h2>
           <p className="text-sm text-slate-500">
-            Painel unificado para monitorar clientes corporativos através de credenciais delegadas Microsoft Graph CSP / GDAP.
+            {isPt
+              ? 'Painel unificado para monitorar clientes corporativos através de credenciais delegadas Microsoft Graph CSP / GDAP.'
+              : 'Unified console to monitor enterprise clients via Microsoft Graph CSP / GDAP delegated access.'}
           </p>
         </div>
 
@@ -97,7 +105,7 @@ export const MspTenantsView: React.FC<MspTenantsViewProps> = ({
           className="text-xs font-bold text-white bg-[#635BFF] hover:bg-[#4A3EE6] px-4 py-2.5 rounded-xl shadow-xs transition-colors flex items-center space-x-2 cursor-pointer shrink-0"
         >
           <Plus className="w-4 h-4" />
-          <span>Conectar Novo Locatário M365</span>
+          <span>{isPt ? 'Conectar Novo Locatário M365' : 'Connect New M365 Tenant'}</span>
         </button>
       </div>
 
@@ -107,14 +115,16 @@ export const MspTenantsView: React.FC<MspTenantsViewProps> = ({
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
           <input
             type="text"
-            placeholder="Buscar por nome, domínio ou admin..."
+            placeholder={isPt ? 'Buscar por nome, domínio ou admin...' : 'Search by name, domain, or admin...'}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full bg-white border border-[#E6EBF1] rounded-xl pl-9 pr-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#635BFF]"
           />
         </div>
         <div className="text-xs text-slate-500 font-medium self-end sm:self-center">
-          Total de <span className="font-bold text-slate-800">{tenants.length}</span> locatários gerenciados
+          {isPt 
+            ? <>Total de <span className="font-bold text-slate-800">{tenants.length}</span> locatários gerenciados</>
+            : <>Total of <span className="font-bold text-slate-800">{tenants.length}</span> managed tenants</>}
         </div>
       </div>
 
@@ -133,7 +143,7 @@ export const MspTenantsView: React.FC<MspTenantsViewProps> = ({
                     t.status === 'healthy' ? 'bg-emerald-100 text-emerald-800' :
                     t.status === 'warning' ? 'bg-amber-100 text-amber-800' : 'bg-red-100 text-red-800'
                   }`}>
-                    {t.status === 'healthy' ? 'Saudável' : t.status === 'warning' ? 'Atenção' : 'Risco Crítico'}
+                    {t.status === 'healthy' ? (isPt ? 'Saudável' : 'Healthy') : t.status === 'warning' ? (isPt ? 'Atenção' : 'Warning') : (isPt ? 'Risco Crítico' : 'Critical Risk')}
                   </span>
                 </div>
                 <p className="text-xs text-slate-400 font-mono mt-0.5">{t.domain}</p>
@@ -145,7 +155,7 @@ export const MspTenantsView: React.FC<MspTenantsViewProps> = ({
                   t.healthScore >= 75 ? 'bg-amber-50 text-amber-700 border border-amber-200' :
                   'bg-red-50 text-red-700 border border-red-200'
                 }`}>
-                  {t.healthScore}% Saúde
+                  {t.healthScore}% {isPt ? 'Saúde' : 'Health'}
                 </span>
               </div>
             </div>
@@ -153,16 +163,18 @@ export const MspTenantsView: React.FC<MspTenantsViewProps> = ({
             {/* Metrics Breakdown */}
             <div className="grid grid-cols-3 gap-2 bg-[#F6F9FC] p-3 rounded-xl text-xs">
               <div>
-                <span className="text-slate-400 text-[10px] block font-semibold">Usuários</span>
-                <span className="font-bold text-slate-800">{t.usersCount.toLocaleString('pt-BR')}</span>
+                <span className="text-slate-400 text-[10px] block font-semibold">{isPt ? 'Usuários' : 'Users'}</span>
+                <span className="font-bold text-slate-800">{t.usersCount.toLocaleString(isPt ? 'pt-BR' : 'en-US')}</span>
               </div>
               <div>
-                <span className="text-slate-400 text-[10px] block font-semibold">Adesão MFA</span>
+                <span className="text-slate-400 text-[10px] block font-semibold">{isPt ? 'Adesão MFA' : 'MFA Adoption'}</span>
                 <span className="font-bold text-slate-800">{t.mfaEnforcementPct}%</span>
               </div>
               <div>
-                <span className="text-slate-400 text-[10px] block font-semibold">Econ. Potencial</span>
-                <span className="font-bold text-emerald-600">R$ {(t.potentialSavingsYearlyBrl / 1000).toFixed(1)}k/ano</span>
+                <span className="text-slate-400 text-[10px] block font-semibold">{isPt ? 'Econ. Potencial' : 'Potential Sav.'}</span>
+                <span className="font-bold text-emerald-600">
+                  {currencySymbol} {((t.potentialSavingsYearlyBrl * savingsMultiplier) / 1000).toFixed(1)}k/{isPt ? 'ano' : 'yr'}
+                </span>
               </div>
             </div>
 
@@ -171,7 +183,7 @@ export const MspTenantsView: React.FC<MspTenantsViewProps> = ({
                 <span>Admin: <span className="font-semibold text-slate-700">{t.primaryAdmin}</span></span>
               </div>
               <div className="flex items-center space-x-2">
-                <span>Último Sync: {t.lastSync}</span>
+                <span>{isPt ? 'Último Sync:' : 'Last Sync:'} {t.lastSync}</span>
               </div>
             </div>
 
@@ -179,17 +191,17 @@ export const MspTenantsView: React.FC<MspTenantsViewProps> = ({
             <div className="flex items-center justify-between pt-3 border-t border-slate-100">
               <button
                 onClick={() => onSyncTenant(t.id)}
-                className="text-xs font-semibold text-slate-600 hover:text-[#0A2540] flex items-center space-x-1"
+                className="text-xs font-semibold text-slate-600 hover:text-[#0A2540] flex items-center space-x-1 cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
-                <span>Sincronizar</span>
+                <span>{isPt ? 'Sincronizar' : 'Sync'}</span>
               </button>
 
               <button
                 onClick={() => onSelectTenant(t.id)}
                 className="text-xs font-bold text-white bg-[#0A2540] hover:bg-[#635BFF] px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer"
               >
-                Visualizar Locatário →
+                {isPt ? 'Visualizar Locatário →' : 'View Tenant →'}
               </button>
             </div>
           </div>
@@ -211,11 +223,13 @@ export const MspTenantsView: React.FC<MspTenantsViewProps> = ({
                 <div className="w-8 h-8 rounded-lg bg-[#635BFF]/10 text-[#635BFF] flex items-center justify-center">
                   <Building2 className="w-4 h-4" />
                 </div>
-                <h3 className="text-base font-bold text-[#0A2540]">Conectar Novo Locatário M365</h3>
+                <h3 className="text-base font-bold text-[#0A2540]">
+                  {isPt ? 'Conectar Novo Locatário M365' : 'Connect New M365 Tenant'}
+                </h3>
               </div>
               <button 
                 onClick={() => setShowAddModal(false)}
-                className="text-slate-400 hover:text-slate-600 font-bold"
+                className="text-slate-400 hover:text-slate-600 font-bold cursor-pointer"
               >
                 ✕
               </button>
@@ -223,11 +237,13 @@ export const MspTenantsView: React.FC<MspTenantsViewProps> = ({
 
             <form onSubmit={handleCreate} className="space-y-3 text-xs">
               <div>
-                <label className="font-semibold text-slate-700 block mb-1">Razão Social / Nome Fantasia</label>
+                <label className="font-semibold text-slate-700 block mb-1">
+                  {isPt ? 'Razão Social / Nome Fantasia' : 'Company Name / Trade Name'}
+                </label>
                 <input
                   type="text"
                   required
-                  placeholder="Ex: Grupo Alpha Logística"
+                  placeholder={isPt ? 'Ex: Grupo Alpha Logística' : 'e.g. Alpha Global Corp'}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   className="w-full bg-[#F6F9FC] border border-[#E6EBF1] rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-[#635BFF]"
@@ -235,11 +251,13 @@ export const MspTenantsView: React.FC<MspTenantsViewProps> = ({
               </div>
 
               <div>
-                <label className="font-semibold text-slate-700 block mb-1">Domínio Microsoft 365 Primário</label>
+                <label className="font-semibold text-slate-700 block mb-1">
+                  {isPt ? 'Domínio Microsoft 365 Primário' : 'Primary Microsoft 365 Domain'}
+                </label>
                 <input
                   type="text"
                   required
-                  placeholder="Ex: alphalog.onmicrosoft.com"
+                  placeholder={isPt ? 'Ex: alphalog.onmicrosoft.com' : 'e.g. alphaglobal.onmicrosoft.com'}
                   value={domain}
                   onChange={(e) => setDomain(e.target.value)}
                   className="w-full bg-[#F6F9FC] border border-[#E6EBF1] rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-[#635BFF]"
@@ -247,7 +265,9 @@ export const MspTenantsView: React.FC<MspTenantsViewProps> = ({
               </div>
 
               <div>
-                <label className="font-semibold text-slate-700 block mb-1">Azure Tenant ID (GUID)</label>
+                <label className="font-semibold text-slate-700 block mb-1">
+                  {isPt ? 'Azure Tenant ID (GUID)' : 'Azure Tenant ID (GUID)'}
+                </label>
                 <input
                   type="text"
                   placeholder="Ex: 83f7a14c-4912-40ae-811c-99a34bc12345"
@@ -258,10 +278,12 @@ export const MspTenantsView: React.FC<MspTenantsViewProps> = ({
               </div>
 
               <div>
-                <label className="font-semibold text-slate-700 block mb-1">E-mail do Administrador Global</label>
+                <label className="font-semibold text-slate-700 block mb-1">
+                  {isPt ? 'E-mail do Administrador Global' : 'Global Administrator Email'}
+                </label>
                 <input
                   type="email"
-                  placeholder="admin.ti@alphalog.com.br"
+                  placeholder={isPt ? 'admin.ti@alphalog.com.br' : 'admin@alphaglobal.com'}
                   value={primaryAdmin}
                   onChange={(e) => setPrimaryAdmin(e.target.value)}
                   className="w-full bg-[#F6F9FC] border border-[#E6EBF1] rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-[#635BFF]"
@@ -269,7 +291,9 @@ export const MspTenantsView: React.FC<MspTenantsViewProps> = ({
               </div>
 
               <div>
-                <label className="font-semibold text-slate-700 block mb-1">Quantidade Estimada de Usuários</label>
+                <label className="font-semibold text-slate-700 block mb-1">
+                  {isPt ? 'Quantidade Estimada de Usuários' : 'Estimated User Count'}
+                </label>
                 <input
                   type="number"
                   min="5"
@@ -280,7 +304,9 @@ export const MspTenantsView: React.FC<MspTenantsViewProps> = ({
               </div>
 
               <div className="bg-[#F6F9FC] p-3 rounded-xl text-[11px] text-slate-500 space-y-1 border border-slate-200">
-                <p className="font-bold text-slate-700">Permissões Microsoft Graph Solicitadas:</p>
+                <p className="font-bold text-slate-700">
+                  {isPt ? 'Permissões Microsoft Graph Solicitadas:' : 'Requested Microsoft Graph Permissions:'}
+                </p>
                 <p>• Directory.Read.All, AuditLog.Read.All, Reports.Read.All, User.Read.All</p>
               </div>
 
@@ -288,15 +314,15 @@ export const MspTenantsView: React.FC<MspTenantsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="px-3 py-2 text-slate-600 hover:text-slate-800 font-semibold"
+                  className="px-3 py-2 text-slate-600 hover:text-slate-800 font-semibold cursor-pointer"
                 >
-                  Cancelar
+                  {isPt ? 'Cancelar' : 'Cancel'}
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#635BFF] hover:bg-[#4A3EE6] text-white font-bold rounded-xl transition-colors"
+                  className="px-4 py-2 bg-[#635BFF] hover:bg-[#4A3EE6] text-white font-bold rounded-xl transition-colors cursor-pointer"
                 >
-                  Adicionar & Sincronizar
+                  {isPt ? 'Adicionar & Sincronizar' : 'Add & Synchronize'}
                 </button>
               </div>
             </form>

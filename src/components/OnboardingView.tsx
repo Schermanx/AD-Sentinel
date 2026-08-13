@@ -15,6 +15,7 @@ import {
   Sliders
 } from 'lucide-react';
 import { AlertRule } from '../types';
+import { useLanguage } from '../context/LanguageContext';
 
 interface OnboardingViewProps {
   rules: AlertRule[];
@@ -27,6 +28,9 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
   onToggleRule,
   onUpdateRuleThreshold
 }) => {
+  const { language } = useLanguage();
+  const isPt = language === 'pt';
+
   const [currentStep, setCurrentStep] = useState(1);
   const [tenantIdInput, setTenantIdInput] = useState('72f988bf-86f1-41af-91ab-2d7cd011db47');
   const [clientIdInput, setClientIdInput] = useState('ad-sentinel-app-99128');
@@ -37,10 +41,10 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
   const [testSent, setTestSent] = useState(false);
 
   const steps = [
-    { num: 1, title: 'Conexão Microsoft Graph API' },
-    { num: 2, title: 'Regras de Alerta & Heurísticas' },
-    { num: 3, title: 'Canais de Notificação & Webhooks' },
-    { num: 4, title: 'Teste de Disparo & Validação' },
+    { num: 1, title: isPt ? 'Conexão Microsoft Graph API' : 'Microsoft Graph API Connection' },
+    { num: 2, title: isPt ? 'Regras de Alerta & Heurísticas' : 'Alert Rules & Heuristics' },
+    { num: 3, title: isPt ? 'Canais de Notificação & Webhooks' : 'Notification Channels & Webhooks' },
+    { num: 4, title: isPt ? 'Teste de Disparo & Validação' : 'Trigger Testing & Validation' },
   ];
 
   const handleSendTestWebhook = () => {
@@ -54,14 +58,16 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
       <div className="bg-white rounded-2xl p-6 border border-[#E6EBF1] shadow-xs">
         <div className="flex items-center space-x-2">
           <span className="text-xs font-bold text-[#635BFF] bg-[#635BFF]/10 px-2.5 py-0.5 rounded-full">
-            Wizard de Integração
+            {isPt ? 'Wizard de Integração' : 'Integration Wizard'}
           </span>
         </div>
         <h2 className="text-2xl font-bold text-[#0A2540] mt-1 tracking-tight">
-          Conexão Azure AD / M365 & Regras de Detecção
+          {isPt ? 'Conexão Azure AD / M365 & Regras de Detecção' : 'Azure AD / M365 Connection & Detection Rules'}
         </h2>
         <p className="text-sm text-slate-500">
-          Configure a integração segura via OAuth 2.0 / Microsoft Entra ID App Registration e defina limites para disparo de alertas.
+          {isPt 
+            ? 'Configure a integração segura via OAuth 2.0 / Microsoft Entra ID App Registration e defina limites para disparo de alertas.'
+            : 'Configure secure OAuth 2.0 / Microsoft Entra ID App Registration and customize alert trigger thresholds.'}
         </p>
 
         {/* Step indicator bar */}
@@ -80,7 +86,7 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
             >
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-bold uppercase tracking-wider">
-                  Etapa {s.num}
+                  {isPt ? `Etapa ${s.num}` : `Step ${s.num}`}
                 </span>
                 {currentStep > s.num && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />}
               </div>
@@ -96,10 +102,10 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <h3 className="text-base font-bold text-[#0A2540] flex items-center space-x-2">
               <KeyRound className="w-4 h-4 text-[#635BFF]" />
-              <span>Etapa 1: Registro do Aplicativo no Microsoft Entra ID</span>
+              <span>{isPt ? 'Etapa 1: Registro do Aplicativo no Microsoft Entra ID' : 'Step 1: Microsoft Entra ID App Registration'}</span>
             </h3>
             <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">
-              Status: Conectado (v1.0)
+              {isPt ? 'Status: Conectado (v1.0)' : 'Status: Connected (v1.0)'}
             </span>
           </div>
 
@@ -126,37 +132,43 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
               </div>
 
               <div>
-                <label className="font-semibold text-slate-700 block mb-1">Tipo de Autenticação</label>
+                <label className="font-semibold text-slate-700 block mb-1">
+                  {isPt ? 'Tipo de Autenticação' : 'Authentication Method'}
+                </label>
                 <select className="w-full bg-[#F6F9FC] border border-[#E6EBF1] rounded-xl px-3 py-2 text-slate-800 font-semibold focus:outline-none">
-                  <option>Certificado Digital X.509 (Recomendado / Alta Segurança)</option>
-                  <option>Client Secret Criptografado (Key Vault)</option>
-                  <option>Microsoft Partner GDAP Delegated Access</option>
+                  <option>{isPt ? 'Certificado Digital X.509 (Recomendado / Alta Segurança)' : 'Digital Certificate X.509 (Recommended / High Security)'}</option>
+                  <option>{isPt ? 'Client Secret Criptografado (Key Vault)' : 'Encrypted Client Secret (Key Vault)'}</option>
+                  <option>{isPt ? 'Microsoft Partner GDAP Delegated Access' : 'Microsoft Partner GDAP Delegated Access'}</option>
                 </select>
               </div>
             </div>
 
             <div className="bg-[#F6F9FC] p-4 rounded-xl border border-slate-200 space-y-3">
-              <h4 className="font-bold text-slate-800 text-xs">Escopos de Leitura Microsoft Graph</h4>
+              <h4 className="font-bold text-slate-800 text-xs">
+                {isPt ? 'Escopos de Leitura Microsoft Graph' : 'Microsoft Graph Read Scopes'}
+              </h4>
               <ul className="space-y-1.5 text-[11px] text-slate-600 font-mono">
                 <li className="flex items-center text-emerald-700 font-semibold">
                   <CheckCircle2 className="w-3.5 h-3.5 mr-1.5 text-emerald-600" />
-                  AuditLog.Read.All (Leitura de Logs Entra ID)
+                  AuditLog.Read.All {isPt ? '(Leitura de Logs Entra ID)' : '(Entra ID Logs)'}
                 </li>
                 <li className="flex items-center text-emerald-700 font-semibold">
                   <CheckCircle2 className="w-3.5 h-3.5 mr-1.5 text-emerald-600" />
-                  Directory.Read.All (Usuários e Grupos)
+                  Directory.Read.All {isPt ? '(Usuários e Grupos)' : '(Users and Groups)'}
                 </li>
                 <li className="flex items-center text-emerald-700 font-semibold">
                   <CheckCircle2 className="w-3.5 h-3.5 mr-1.5 text-emerald-600" />
-                  Reports.Read.All (Estatísticas de Licenciamento)
+                  Reports.Read.All {isPt ? '(Estatísticas de Licenciamento)' : '(License Reports)'}
                 </li>
                 <li className="flex items-center text-emerald-700 font-semibold">
                   <CheckCircle2 className="w-3.5 h-3.5 mr-1.5 text-emerald-600" />
-                  Policy.Read.All (Políticas de Acesso Condicional)
+                  Policy.Read.All {isPt ? '(Políticas de Acesso Condicional)' : '(Conditional Access Policies)'}
                 </li>
               </ul>
               <p className="text-[10px] text-slate-400">
-                🔒 O AD Sentinel Master utiliza apenas permissões mínimas necessárias (Least Privilege).
+                {isPt 
+                  ? '🔒 O AD Sentinel Master utiliza apenas permissões mínimas necessárias (Least Privilege).'
+                  : '🔒 AD Sentinel Master requires only minimum needed permissions (Least Privilege).'}
               </p>
             </div>
           </div>
@@ -166,7 +178,7 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
               onClick={() => setCurrentStep(2)}
               className="text-xs font-bold text-white bg-[#635BFF] hover:bg-[#4A3EE6] px-4 py-2 rounded-xl transition-colors flex items-center space-x-1.5 cursor-pointer"
             >
-              <span>Avançar para Regras de Alerta</span>
+              <span>{isPt ? 'Avançar para Regras de Alerta' : 'Next: Alert Rules'}</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -179,9 +191,11 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <h3 className="text-base font-bold text-[#0A2540] flex items-center space-x-2">
               <Sliders className="w-4 h-4 text-[#635BFF]" />
-              <span>Etapa 2: Regras Heurísticas de Alerta & Gatilhos</span>
+              <span>{isPt ? 'Etapa 2: Regras Heurísticas de Alerta & Gatilhos' : 'Step 2: Heuristic Alert Rules & Triggers'}</span>
             </h3>
-            <span className="text-xs text-slate-400">6 Regras Nativas Ativas</span>
+            <span className="text-xs text-slate-400">
+              {isPt ? '6 Regras Nativas Ativas' : '6 Active Built-in Rules'}
+            </span>
           </div>
 
           <div className="divide-y divide-slate-100">
@@ -204,7 +218,7 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
 
                 <div className="flex items-center space-x-4 self-start sm:self-center">
                   <div className="flex items-center space-x-1.5">
-                    <span className="text-[11px] text-slate-500">Limite:</span>
+                    <span className="text-[11px] text-slate-500">{isPt ? 'Limite:' : 'Threshold:'}</span>
                     <input
                       type="number"
                       min="1"
@@ -222,7 +236,7 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
                         : 'bg-slate-100 text-slate-500 border border-slate-200'
                     }`}
                   >
-                    {rule.isEnabled ? 'Habilitada' : 'Pausada'}
+                    {rule.isEnabled ? (isPt ? 'Habilitada' : 'Enabled') : (isPt ? 'Pausada' : 'Paused')}
                   </button>
                 </div>
               </div>
@@ -232,16 +246,16 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
           <div className="flex justify-between pt-4 border-t border-slate-100">
             <button
               onClick={() => setCurrentStep(1)}
-              className="text-xs font-semibold text-slate-600 hover:text-slate-800 px-3 py-2 flex items-center space-x-1"
+              className="text-xs font-semibold text-slate-600 hover:text-slate-800 px-3 py-2 flex items-center space-x-1 cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
-              <span>Voltar</span>
+              <span>{isPt ? 'Voltar' : 'Back'}</span>
             </button>
             <button
               onClick={() => setCurrentStep(3)}
               className="text-xs font-bold text-white bg-[#635BFF] hover:bg-[#4A3EE6] px-4 py-2 rounded-xl transition-colors flex items-center space-x-1.5 cursor-pointer"
             >
-              <span>Avançar para Notificações</span>
+              <span>{isPt ? 'Avançar para Notificações' : 'Next: Notifications'}</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -254,14 +268,14 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <h3 className="text-base font-bold text-[#0A2540] flex items-center space-x-2">
               <Bell className="w-4 h-4 text-[#635BFF]" />
-              <span>Etapa 3: Canais de Notificação & Webhooks do SOC</span>
+              <span>{isPt ? 'Etapa 3: Canais de Notificação & Webhooks do SOC' : 'Step 3: Notification Channels & SOC Webhooks'}</span>
             </h3>
           </div>
 
           <div className="space-y-4 text-xs">
             <div>
               <label className="font-semibold text-slate-700 block mb-1">
-                Microsoft Teams Webhook (Canal do SOC/NOC)
+                {isPt ? 'Microsoft Teams Webhook (Canal do SOC/NOC)' : 'Microsoft Teams Webhook (SOC/NOC Channel)'}
               </label>
               <input
                 type="url"
@@ -273,7 +287,7 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
 
             <div>
               <label className="font-semibold text-slate-700 block mb-1">
-                Slack Incoming Webhook (Opcional)
+                {isPt ? 'Slack Incoming Webhook (Opcional)' : 'Slack Incoming Webhook (Optional)'}
               </label>
               <input
                 type="url"
@@ -285,7 +299,7 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
 
             <div>
               <label className="font-semibold text-slate-700 block mb-1">
-                E-mail para Alertas Críticos Imediatos
+                {isPt ? 'E-mail para Alertas Críticos Imediatos' : 'Email for Immediate Critical Alerts'}
               </label>
               <input
                 type="email"
@@ -299,16 +313,16 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
           <div className="flex justify-between pt-4 border-t border-slate-100">
             <button
               onClick={() => setCurrentStep(2)}
-              className="text-xs font-semibold text-slate-600 hover:text-slate-800 px-3 py-2 flex items-center space-x-1"
+              className="text-xs font-semibold text-slate-600 hover:text-slate-800 px-3 py-2 flex items-center space-x-1 cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
-              <span>Voltar</span>
+              <span>{isPt ? 'Voltar' : 'Back'}</span>
             </button>
             <button
               onClick={() => setCurrentStep(4)}
               className="text-xs font-bold text-white bg-[#635BFF] hover:bg-[#4A3EE6] px-4 py-2 rounded-xl transition-colors flex items-center space-x-1.5 cursor-pointer"
             >
-              <span>Avançar para Teste de Disparo</span>
+              <span>{isPt ? 'Avançar para Teste de Disparo' : 'Next: Trigger Testing'}</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -321,25 +335,29 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <h3 className="text-base font-bold text-[#0A2540] flex items-center space-x-2">
               <Zap className="w-4 h-4 text-emerald-600" />
-              <span>Etapa 4: Validação do Pipeline de Alertas & Diagnóstico</span>
+              <span>{isPt ? 'Etapa 4: Validação do Pipeline de Alertas & Diagnóstico' : 'Step 4: Alert Pipeline Validation & Diagnostics'}</span>
             </h3>
           </div>
 
           <div className="bg-[#F6F9FC] p-5 rounded-2xl border border-slate-200 space-y-3 text-xs">
-            <h4 className="font-bold text-slate-800">Simulação de Payload de Alerta Crítico</h4>
+            <h4 className="font-bold text-slate-800">
+              {isPt ? 'Simulação de Payload de Alerta Crítico' : 'Critical Alert Payload Simulation'}
+            </h4>
             <p className="text-slate-600 leading-relaxed">
-              Clique no botão abaixo para despachar um evento de teste formatado via Webhook para Microsoft Teams e verificar a latência de entrega.
+              {isPt 
+                ? 'Clique no botão abaixo para despachar um evento de teste formatado via Webhook para Microsoft Teams e verificar a latência de entrega.'
+                : 'Click below to send a formatted test webhook to Microsoft Teams and measure delivery latency.'}
             </p>
 
             <pre className="p-3 bg-[#0A2540] text-emerald-400 rounded-xl font-mono text-[11px] overflow-x-auto">
 {JSON.stringify({
   event: "SECURITY_ALERT_TRIGGERED",
   severity: "CRITICAL",
-  title: "Simulação de Ataque Brute Force",
-  tenant: "TechCorp Brasil",
+  title: isPt ? "Simulação de Ataque Brute Force" : "Simulated Brute Force Attack",
+  tenant: "TechCorp Global",
   timestamp: new Date().toISOString(),
-  target: "admin.sec@techcorp.com.br",
-  mitigation: "Ação automática: Bloquear IP"
+  target: "admin.sec@techcorp.com",
+  mitigation: isPt ? "Ação automática: Bloquear IP" : "Automated action: Block IP"
 }, null, 2)}
             </pre>
 
@@ -348,13 +366,17 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
               className="px-4 py-2.5 bg-[#0A2540] hover:bg-[#635BFF] text-white font-bold rounded-xl transition-colors flex items-center space-x-2 cursor-pointer shadow-xs"
             >
               <Send className="w-3.5 h-3.5" />
-              <span>Disparar Webhook de Teste Agora</span>
+              <span>{isPt ? 'Disparar Webhook de Teste Agora' : 'Dispatch Test Webhook Now'}</span>
             </button>
 
             {testSent && (
               <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-xs font-semibold flex items-center space-x-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                <span>Evento de teste despachado com sucesso! Resposta HTTP 200 OK do Microsoft Teams.</span>
+                <span>
+                  {isPt 
+                    ? 'Evento de teste despachado com sucesso! Resposta HTTP 200 OK do Microsoft Teams.'
+                    : 'Test event dispatched successfully! HTTP 200 OK response from Microsoft Teams.'}
+                </span>
               </div>
             )}
           </div>
@@ -362,14 +384,14 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
           <div className="flex justify-between pt-4 border-t border-slate-100">
             <button
               onClick={() => setCurrentStep(3)}
-              className="text-xs font-semibold text-slate-600 hover:text-slate-800 px-3 py-2 flex items-center space-x-1"
+              className="text-xs font-semibold text-slate-600 hover:text-slate-800 px-3 py-2 flex items-center space-x-1 cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
-              <span>Voltar</span>
+              <span>{isPt ? 'Voltar' : 'Back'}</span>
             </button>
             <div className="text-xs text-emerald-600 font-bold flex items-center space-x-1">
               <CheckCircle2 className="w-4 h-4" />
-              <span>Configuração Completa e Salva</span>
+              <span>{isPt ? 'Configuração Completa e Salva' : 'Configuration Complete & Saved'}</span>
             </div>
           </div>
         </div>

@@ -21,6 +21,7 @@ import {
   Eye
 } from 'lucide-react';
 import { SecurityAlert, Severity, AlertStatus } from '../types';
+import { useLanguage } from '../context/LanguageContext';
 
 interface AlertCenterViewProps {
   alerts: SecurityAlert[];
@@ -37,6 +38,7 @@ export const AlertCenterView: React.FC<AlertCenterViewProps> = ({
   selectedAlertDetail,
   setSelectedAlertDetail
 }) => {
+  const { language } = useLanguage();
   const [searchTerm, setSearchTerm] = useState('');
   const [severityFilter, setSeverityFilter] = useState<string>('ALL');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
@@ -57,7 +59,11 @@ export const AlertCenterView: React.FC<AlertCenterViewProps> = ({
 
   const handleMitigate = (alertId: string, action: string) => {
     onExecuteMitigation(alertId, action);
-    setMitigationMessage(`Ação executada com sucesso: "${action}"`);
+    setMitigationMessage(
+      language === 'pt' 
+        ? `Ação executada com sucesso: "${action}"`
+        : `Action executed successfully: "${action}"`
+    );
     setTimeout(() => setMitigationMessage(null), 4000);
   };
 
@@ -69,19 +75,21 @@ export const AlertCenterView: React.FC<AlertCenterViewProps> = ({
           <div>
             <div className="flex items-center space-x-2">
               <span className="text-xs font-bold text-red-600 bg-red-50 px-2.5 py-0.5 rounded-full border border-red-200">
-                Central de Resposta a Incidentes (SOC)
+                {language === 'pt' ? 'Central de Resposta a Incidentes (SOC)' : 'Incident Response Command Center (SOC)'}
               </span>
             </div>
             <h2 className="text-2xl font-bold text-[#0A2540] mt-1 tracking-tight">
-              Central de Alertas & Triagem de Ameaças
+              {language === 'pt' ? 'Central de Alertas & Triagem de Ameaças' : 'Security Alert Center & Threat Triage'}
             </h2>
             <p className="text-sm text-slate-500">
-              Detecção em tempo real de violações de políticas Entra ID, ataques de força bruta e bypasses de acesso condicional.
+              {language === 'pt' 
+                ? 'Detecção em tempo real de violações de políticas Entra ID, ataques de força bruta e bypasses de acesso condicional.'
+                : 'Real-time detection of Entra ID policy violations, brute force bursts, and Conditional Access bypass attempts.'}
             </p>
           </div>
 
           <div className="flex items-center space-x-2 text-xs text-slate-500">
-            <span className="font-semibold text-slate-700">{filteredAlerts.length}</span> alertas encontrados
+            <span className="font-semibold text-slate-700">{filteredAlerts.length}</span> {language === 'pt' ? 'alertas encontrados' : 'alerts found'}
           </div>
         </div>
 
@@ -92,7 +100,7 @@ export const AlertCenterView: React.FC<AlertCenterViewProps> = ({
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
             <input
               type="text"
-              placeholder="Buscar por usuário, IP, locatário ou regra..."
+              placeholder={language === 'pt' ? 'Buscar por usuário, IP, locatário ou regra...' : 'Search by user, IP, tenant, or rule...'}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full bg-[#F6F9FC] border border-[#E6EBF1] rounded-xl pl-9 pr-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#635BFF]"
@@ -101,17 +109,17 @@ export const AlertCenterView: React.FC<AlertCenterViewProps> = ({
 
           {/* Severity Filter */}
           <div className="flex items-center space-x-2">
-            <span className="text-xs font-semibold text-slate-500 shrink-0">Severidade:</span>
+            <span className="text-xs font-semibold text-slate-500 shrink-0">{language === 'pt' ? 'Severidade:' : 'Severity:'}</span>
             <select
               value={severityFilter}
               onChange={(e) => setSeverityFilter(e.target.value)}
               className="w-full bg-[#F6F9FC] border border-[#E6EBF1] rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none cursor-pointer"
             >
-              <option value="ALL">Todas as Severidades</option>
-              <option value="CRITICAL">🔴 Crítica</option>
-              <option value="HIGH">🟠 Alta</option>
-              <option value="MEDIUM">🟡 Média</option>
-              <option value="LOW">🔵 Baixa</option>
+              <option value="ALL">{language === 'pt' ? 'Todas as Severidades' : 'All Severities'}</option>
+              <option value="CRITICAL">🔴 {language === 'pt' ? 'Crítica' : 'Critical'}</option>
+              <option value="HIGH">🟠 {language === 'pt' ? 'Alta' : 'High'}</option>
+              <option value="MEDIUM">🟡 {language === 'pt' ? 'Média' : 'Medium'}</option>
+              <option value="LOW">🔵 {language === 'pt' ? 'Baixa' : 'Low'}</option>
             </select>
           </div>
 
@@ -123,10 +131,10 @@ export const AlertCenterView: React.FC<AlertCenterViewProps> = ({
               onChange={(e) => setStatusFilter(e.target.value)}
               className="w-full bg-[#F6F9FC] border border-[#E6EBF1] rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none cursor-pointer"
             >
-              <option value="ALL">Todos os Status</option>
-              <option value="OPEN">Abertos</option>
-              <option value="INVESTIGATING">Em Investigação</option>
-              <option value="RESOLVED">Resolvidos</option>
+              <option value="ALL">{language === 'pt' ? 'Todos os Status' : 'All Statuses'}</option>
+              <option value="OPEN">{language === 'pt' ? 'Abertos' : 'Open'}</option>
+              <option value="INVESTIGATING">{language === 'pt' ? 'Em Investigação' : 'Investigating'}</option>
+              <option value="RESOLVED">{language === 'pt' ? 'Resolvidos' : 'Resolved'}</option>
             </select>
           </div>
         </div>
@@ -138,7 +146,7 @@ export const AlertCenterView: React.FC<AlertCenterViewProps> = ({
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             <span>{mitigationMessage}</span>
           </div>
-          <button onClick={() => setMitigationMessage(null)} className="text-emerald-600 hover:text-emerald-900">
+          <button onClick={() => setMitigationMessage(null)} className="text-emerald-600 hover:text-emerald-900 cursor-pointer">
             ✕
           </button>
         </div>
@@ -172,7 +180,11 @@ export const AlertCenterView: React.FC<AlertCenterViewProps> = ({
                     alert.status === 'INVESTIGATING' ? 'bg-amber-50 text-amber-600 border border-amber-200' :
                     'bg-emerald-50 text-emerald-600 border border-emerald-200'
                   }`}>
-                    {alert.status === 'OPEN' ? 'Aberto' : alert.status === 'INVESTIGATING' ? 'Em Análise' : 'Resolvido'}
+                    {alert.status === 'OPEN' 
+                      ? (language === 'pt' ? 'Aberto' : 'Open') 
+                      : alert.status === 'INVESTIGATING' 
+                      ? (language === 'pt' ? 'Em Análise' : 'Investigating') 
+                      : (language === 'pt' ? 'Resolvido' : 'Resolved')}
                   </span>
 
                   <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
@@ -190,12 +202,12 @@ export const AlertCenterView: React.FC<AlertCenterViewProps> = ({
 
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500 pt-1">
                   <span className="font-medium text-slate-800">
-                    Alvo: <span className="font-mono text-slate-600">{alert.affectedUser}</span>
+                    {language === 'pt' ? 'Alvo:' : 'Target:'} <span className="font-mono text-slate-600">{alert.affectedUser}</span>
                   </span>
                   <span>•</span>
                   <span>IP: <span className="font-mono text-slate-600">{alert.sourceIp}</span></span>
                   <span>•</span>
-                  <span>Origem: {alert.location}</span>
+                  <span>{language === 'pt' ? 'Origem:' : 'Location:'} {alert.location}</span>
                   <span>•</span>
                   <span className="flex items-center text-slate-400">
                     <Clock className="w-3 h-3 mr-1" /> {alert.timestamp}
@@ -214,7 +226,9 @@ export const AlertCenterView: React.FC<AlertCenterViewProps> = ({
                       }}
                       className="text-xs font-semibold px-3 py-1.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 transition-colors cursor-pointer"
                     >
-                      {alert.status === 'OPEN' ? 'Marcar Em Análise' : 'Resolver'}
+                      {alert.status === 'OPEN' 
+                        ? (language === 'pt' ? 'Marcar Em Análise' : 'Mark Investigating') 
+                        : (language === 'pt' ? 'Resolver' : 'Resolve')}
                     </button>
                     <button
                       onClick={(e) => {
@@ -224,13 +238,13 @@ export const AlertCenterView: React.FC<AlertCenterViewProps> = ({
                       className="text-xs font-semibold text-white bg-[#0A2540] hover:bg-[#635BFF] px-3.5 py-1.5 rounded-xl transition-colors flex items-center space-x-1 cursor-pointer"
                     >
                       <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                      <span>Investigação IA</span>
+                      <span>{language === 'pt' ? 'Investigação IA' : 'AI Investigation'}</span>
                     </button>
                   </>
                 ) : (
                   <div className="flex items-center space-x-1 text-xs text-emerald-600 font-semibold bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200">
                     <CheckCircle2 className="w-4 h-4" />
-                    <span>Resolvido</span>
+                    <span>{language === 'pt' ? 'Resolvido' : 'Resolved'}</span>
                   </div>
                 )}
               </div>
@@ -241,8 +255,12 @@ export const AlertCenterView: React.FC<AlertCenterViewProps> = ({
         {filteredAlerts.length === 0 && (
           <div className="bg-white rounded-2xl p-12 text-center border border-[#E6EBF1]">
             <ShieldCheck className="w-12 h-12 text-emerald-500 mx-auto" />
-            <h3 className="text-base font-bold text-[#0A2540] mt-3">Nenhum alerta para os filtros selecionados</h3>
-            <p className="text-xs text-slate-500 mt-1">Todos os locatários monitorados estão em conformidade.</p>
+            <h3 className="text-base font-bold text-[#0A2540] mt-3">
+              {language === 'pt' ? 'Nenhum alerta para os filtros selecionados' : 'No alerts match the selected filters'}
+            </h3>
+            <p className="text-xs text-slate-500 mt-1">
+              {language === 'pt' ? 'Todos os locatários monitorados estão em conformidade.' : 'All monitored client tenants are currently compliant.'}
+            </p>
           </div>
         )}
       </div>
@@ -277,7 +295,7 @@ export const AlertCenterView: React.FC<AlertCenterViewProps> = ({
               </div>
               <button
                 onClick={() => setSelectedAlertDetail(null)}
-                className="text-slate-400 hover:text-slate-600 text-xl font-bold p-1"
+                className="text-slate-400 hover:text-slate-600 text-xl font-bold p-1 cursor-pointer"
               >
                 ✕
               </button>
@@ -286,27 +304,27 @@ export const AlertCenterView: React.FC<AlertCenterViewProps> = ({
             {/* Context details */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-[#F6F9FC] p-4 rounded-xl text-xs">
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-semibold">Locatário</span>
+                <span className="text-slate-400 block text-[10px] uppercase font-semibold">{language === 'pt' ? 'Locatário' : 'Tenant'}</span>
                 <span className="font-bold text-slate-800">{selectedAlertDetail.tenantName}</span>
               </div>
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-semibold">Usuário Afetado</span>
+                <span className="text-slate-400 block text-[10px] uppercase font-semibold">{language === 'pt' ? 'Usuário Afetado' : 'Target User'}</span>
                 <span className="font-mono text-slate-800 truncate block">{selectedAlertDetail.affectedUser}</span>
               </div>
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-semibold">IP de Origem</span>
+                <span className="text-slate-400 block text-[10px] uppercase font-semibold">{language === 'pt' ? 'IP de Origem' : 'Source IP'}</span>
                 <span className="font-mono text-slate-800">{selectedAlertDetail.sourceIp}</span>
               </div>
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-semibold">Localização</span>
+                <span className="text-slate-400 block text-[10px] uppercase font-semibold">{language === 'pt' ? 'Localização' : 'Location'}</span>
                 <span className="text-slate-800">{selectedAlertDetail.location}</span>
               </div>
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-semibold">Horário</span>
+                <span className="text-slate-400 block text-[10px] uppercase font-semibold">{language === 'pt' ? 'Horário' : 'Timestamp'}</span>
                 <span className="text-slate-800">{selectedAlertDetail.timestamp}</span>
               </div>
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-semibold">Regra Disparada</span>
+                <span className="text-slate-400 block text-[10px] uppercase font-semibold">{language === 'pt' ? 'Regra Disparada' : 'Triggered Rule'}</span>
                 <span className="text-slate-800 truncate block">{selectedAlertDetail.ruleTriggered}</span>
               </div>
             </div>
@@ -315,17 +333,17 @@ export const AlertCenterView: React.FC<AlertCenterViewProps> = ({
             <div className="bg-linear-to-br from-[#0A2540] to-[#16385C] rounded-xl p-4 text-white">
               <div className="flex items-center space-x-2 text-xs font-bold text-amber-300">
                 <Sparkles className="w-4 h-4" />
-                <span>Diagnóstico Heurístico Gemini AI</span>
+                <span>{language === 'pt' ? 'Diagnóstico Heurístico Gemini AI' : 'Gemini AI Threat Diagnostic'}</span>
               </div>
               <p className="text-xs text-slate-200 mt-2 leading-relaxed">
-                {selectedAlertDetail.aiAnalysis || 'Ataque direcionado detectado com padrão de anomalia comportamental. Sugere-se bloqueio preventivo de IP e renovação de credenciais.'}
+                {selectedAlertDetail.aiAnalysis || (language === 'pt' ? 'Ataque direcionado detectado com padrão de anomalia comportamental. Sugere-se bloqueio preventivo de IP e renovação de credenciais.' : 'Targeted attack pattern detected with behavioral anomaly. Precautionary IP block and credential reset recommended.')}
               </p>
             </div>
 
             {/* Recommended 1-Click Mitigation Actions */}
             <div>
               <h4 className="text-xs font-bold text-[#0A2540] uppercase tracking-wider mb-2">
-                Ações de Mitigação Automatizadas (1-Click Remediation)
+                {language === 'pt' ? 'Ações de Mitigação Automatizadas (1-Click Remediation)' : 'Automated 1-Click Remediation Actions'}
               </h4>
               <div className="space-y-2">
                 {selectedAlertDetail.mitigationSteps.map((step, idx) => (
@@ -341,7 +359,7 @@ export const AlertCenterView: React.FC<AlertCenterViewProps> = ({
                       onClick={() => handleMitigate(selectedAlertDetail.id, step)}
                       className="text-xs font-bold text-white bg-[#635BFF] hover:bg-[#4A3EE6] px-3 py-1 rounded-lg transition-colors cursor-pointer"
                     >
-                      Executar
+                      {language === 'pt' ? 'Executar' : 'Execute'}
                     </button>
                   </div>
                 ))}
@@ -359,7 +377,7 @@ export const AlertCenterView: React.FC<AlertCenterViewProps> = ({
                   className="text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-xl transition-colors cursor-pointer flex items-center space-x-1.5"
                 >
                   <CheckCircle2 className="w-4 h-4" />
-                  <span>Marcar como Resolvido</span>
+                  <span>{language === 'pt' ? 'Marcar como Resolvido' : 'Mark as Resolved'}</span>
                 </button>
 
                 <button
@@ -369,15 +387,15 @@ export const AlertCenterView: React.FC<AlertCenterViewProps> = ({
                   }}
                   className="text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 px-3 py-2 rounded-xl transition-colors cursor-pointer"
                 >
-                  Em Investigação
+                  {language === 'pt' ? 'Em Investigação' : 'Under Investigation'}
                 </button>
               </div>
 
               <button
                 onClick={() => setSelectedAlertDetail(null)}
-                className="text-xs font-semibold text-slate-500 hover:text-slate-800"
+                className="text-xs font-semibold text-slate-500 hover:text-slate-800 cursor-pointer"
               >
-                Fechar
+                {language === 'pt' ? 'Fechar' : 'Close'}
               </button>
             </div>
           </div>
