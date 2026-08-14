@@ -151,27 +151,21 @@ export const InteractiveVideoShowcase: React.FC<{ onEnterWorkspace: () => void }
       {/* Video Player Header */}
       <div className="p-4 sm:p-5 border-b border-slate-800 bg-[#000F22]/90 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center space-x-3">
-          <div className="w-3 h-3 rounded-full bg-red-500 animate-pulse"></div>
+          <div className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></div>
           <div>
             <h3 className="text-sm font-bold text-white tracking-wide">
-              {customVideoUrl 
-                ? (language === 'pt' ? 'Vídeo Apresentativo (Stitch Import)' : 'Showcase Video (Stitch Import)')
-                : (language === 'pt' ? 'Showcase Interativo: Roteiro AD Sentinel MSP' : 'Interactive Showcase: AD Sentinel MSP Walkthrough')}
+              {language === 'pt' ? 'Demonstração Interativa da Plataforma' : 'Interactive Platform Demonstration'}
             </h3>
             <p className="text-[11px] text-slate-400 font-mono">
-              {customVideoUrl ? (language === 'pt' ? 'Mídia Externa Conectada' : 'External Media Connected') : `${sceneTitle} • ${currentScene.timeRange}`}
+              {`${sceneTitle} • ${currentScene.timeRange}`}
             </p>
           </div>
         </div>
 
         <div className="flex items-center space-x-2">
-          <button
-            onClick={() => setIsEditingVideoUrl(!isEditingVideoUrl)}
-            className="px-3 py-1.5 bg-slate-800/90 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition-colors cursor-pointer border border-slate-700"
-          >
-            <LinkIcon className="w-3.5 h-3.5 text-[#635BFF]" />
-            <span>{customVideoUrl ? (language === 'pt' ? 'Trocar Vídeo do Stitch' : 'Change Stitch Video') : (language === 'pt' ? 'Importar Vídeo do Stitch' : 'Import Stitch Video')}</span>
-          </button>
+          <span className="text-[11px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/80 px-2.5 py-1 rounded-lg">
+            {language === 'pt' ? '● MODO DEMO AO VIVO' : '● LIVE DEMO MODE'}
+          </span>
         </div>
       </div>
 
@@ -365,7 +359,7 @@ export const InteractiveVideoShowcase: React.FC<{ onEnterWorkspace: () => void }
             <div className="relative z-10 p-4 sm:p-5 bg-[#000B1A]/95 border-t border-slate-800 text-center">
               <div className="flex items-center justify-center space-x-2 text-[11px] text-[#635BFF] font-mono font-bold uppercase mb-1">
                 <Volume2 className="w-3.5 h-3.5" />
-                <span>{language === 'pt' ? 'Locução do Roteiro (Stitch Audio Track)' : 'Audio Script Track (Stitch Voiceover)'}</span>
+                <span>{language === 'pt' ? 'Narrativa Operacional do Roteiro' : 'Operational Script Narration'}</span>
               </div>
               <p className="text-xs sm:text-sm text-slate-200 font-medium max-w-2xl mx-auto italic">
                 &ldquo;{sceneVoiceover}&rdquo;
